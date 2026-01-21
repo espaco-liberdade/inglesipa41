@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Aula 41: Prática Intensiva de Tempos Futuros (Nível Intermediário)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        /* --- RESET E BASE --- */
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            background-color: #f0f2f5;
+            color: #333;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 20px 15px;
+            min-height: 100vh;
+            box-shadow: 0 0 20px rgba(0,0,0,0.05);
+        }
+
+        /* --- TIPOGRAFIA --- */
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+            font-size: 1.5rem;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #3498db;
+            line-height: 1.3;
+        }
+        
+        h2, h3, h4 { color: #2c3e50; margin-top: 25px; }
+        h3 { color: #34495e; font-size: 1.25rem; border-left: 4px solid #3498db; padding-left: 10px; }
+        h4 { color: #c0392b; font-size: 1.1rem; margin-bottom: 10px; }
+        
+        p, li { font-size: 1rem; margin-bottom: 10px; }
+        
+        .emoji-large { font-size: 1.5rem; }
+        .emoji-small { font-size: 1.2rem; }
+
+        /* --- DESTAQUES E CAIXAS --- */
+        .module-welcome {
+            background-color: #e74c3c;
+            color: white;
+            padding: 20px;
+            margin-bottom: 30px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .module-welcome h2 {
+            color: white;
+            margin-top: 0;
+            border-bottom: none;
+            font-size: 1.3rem;
+        }
+
+        .theme-intro, .nota-gramatical, .nota-dica, .secao-exercicios, .extra-task {
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 8px;
+            border-left: 5px solid transparent;
+        }
+
+        .theme-intro { background-color: #eaf2f8; border-left-color: #3498db; }
+        .nota-gramatical { background-color: #ecf0f1; border-left-color: #f39c12; }
+        .nota-dica { background-color: #e8f6f3; border-left-color: #16a085; }
+        .extra-task { background-color: #f5eef8; border-left-color: #9b59b6; }
+        .secao-exercicios { background-color: #fff8e1; border-left-color: #f39c12; }
+
+        .example-word { color: #2980b9; font-weight: 700; }
+        
+        /* --- BOTÃO DE NAVEGAÇÃO --- */
+        .nav-btn {
+            display: block;
+            width: 100%;
+            background-color: #34495e;
+            color: white;
+            text-align: center;
+            padding: 12px;
+            margin: 10px 0;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .nav-btn:hover { background-color: #2c3e50; }
+
+        /* --- TABELAS OTIMIZADAS PARA MOBILE --- */
+        .table-responsive-wrapper {
+            width: 100%;
+            overflow-x: auto;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            border: 1px solid #eee;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 100%; 
+        }
+
+        th {
+            background-color: #34495e;
+            color: white;
+            padding: 10px;
+            font-size: 0.9rem;
+            text-align: left;
+        }
+
+        td {
+            padding: 12px 10px;
+            border-bottom: 1px solid #eee;
+            vertical-align: top;
+        }
+
+        tr:nth-child(even) { background-color: #f9f9f9; }
+
+        /* --- BOTÃO DE ÁUDIO GERAL --- */
+        .audio-btn-inline {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1.2rem;
+            vertical-align: middle;
+            margin-left: 5px;
+            padding: 0 5px;
+        }
+
+        /* --- LISTAS E EXERCÍCIOS --- */
+        .exercise-list {
+            list-style-type: decimal;
+            padding-left: 20px;
+        }
+        .exercise-list li {
+            margin-bottom: 10px;
+            padding-bottom: 10px;
+            border-bottom: 1px dashed #eee;
+        }
+
+        /* --- GABARITO (DETAILS/SUMMARY) --- */
+        details.gabarito {
+            margin-top: 20px;
+            background: #f8f9fa;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 10px;
+        }
+        
+        details.gabarito summary {
+            font-weight: bold;
+            cursor: pointer;
+            color: #2c3e50;
+            padding: 10px;
+            list-style: none;
+        }
+        
+        details.gabarito summary::after { content: " 👇"; }
+        details.gabarito[open] summary::after { content: " 👆"; }
+
+        .gabarito-content {
+            padding: 15px;
+            border-top: 1px solid #ddd;
+            color: #555;
+            font-size: 0.95rem;
+            line-height: 1.8;
+        }
+
+        .quiz-options {
+            list-style-type: lower-alpha;
+            padding-left: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Botão Navegação Topo -->
+        <a href="https://espaco-liberdade.github.io/inglesipa/" class="nav-btn">⬅ Voltar ao Menu</a>
+
+        <div class="module-welcome">
+            <h2>Boas-vindas ao Módulo 8: Prática Integrada e Desafios – Rumo à Fluência! <span class="emoji-large">🚀🎯</span></h2>
+            <p>Neste módulo final, nosso foco será consolidar tudo o que você aprendeu, com muita prática integrada dos tempos verbais e estruturas mais complexas. Vamos enfrentar desafios que simulam situações reais de comunicação, preparando você para usar o inglês com mais confiança e naturalidade.</p>
+        </div>
+
+        <h1>Aula 41: Prática Intensiva de Tempos Futuros (Nível Intermediário) <span class="emoji-large">🚀🔮</span><br><span style="font-size: 0.8em; font-weight: normal;">(Intensive Practice of Future Tenses (Intermediate Level))</span></h1>
+
+        <div class="theme-intro">
+            <p>Olá! Bem-vindo(a) à Aula 41! <span class="emoji-small">✨</span></p>
+            <p>Nesta aula, vamos consolidar seu conhecimento sobre os tempos futuros. Faremos uma revisão intensiva do <strong>Will (Future Simple), Be Going To, Future Continuous, Future Perfect Simple e Future Perfect Continuous</strong>. O objetivo é que você se sinta confiante para falar sobre previsões, planos, ações contínuas no futuro, ações concluídas antes de um ponto futuro e a duração de ações até um ponto no futuro. Prepare-se para muitos exercícios e para dominar a arte de falar sobre o amanhã! <span class="emoji-small">🗓️✈️🎯</span></p>
+        </div>
+
+        <h2>Esquema de Recapitulação dos Tempos Futuros</h2>
+
+        <section id="recap-table">
+            <div class="table-responsive-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Tempo Verbal</th>
+                            <th>Uso Principal</th>
+                            <th>Estrutura</th>
+                            <th>Exemplo Chave</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Will (Future Simple)</strong></td>
+                            <td>Previsões, promessas, decisões espontâneas.</td>
+                            <td>Sujeito + will + verbo (base)</td>
+                            <td>I think it <span class="example-word">will rain</span> tomorrow. <button class="audio-btn-inline" onclick="playAudio('I think it will rain tomorrow.')">🔊</button></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Be Going To</strong></td>
+                            <td>Planos, intenções, previsões com evidência.</td>
+                            <td>Sujeito + am/is/are + going to + verbo (base)</td>
+                            <td>We <span class="example-word">are going to travel</span> next year. <button class="audio-btn-inline" onclick="playAudio('We are going to travel next year.')">🔊</button></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Future Continuous</strong></td>
+                            <td>Ação em progresso em um ponto específico no futuro.</td>
+                            <td>Sujeito + will be + verbo-ing</td>
+                            <td>This time tomorrow, I <span class="example-word">will be flying</span> to Paris. <button class="audio-btn-inline" onclick="playAudio('This time tomorrow, I will be flying to Paris.')">🔊</button></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Future Perfect Simple</strong></td>
+                            <td>Ação concluída ANTES de um ponto no futuro.</td>
+                            <td>Sujeito + will have + Particípio Passado</td>
+                            <td>By next year, I <span class="example-word">will have graduated</span>. <button class="audio-btn-inline" onclick="playAudio('By next year, I will have graduated.')">🔊</button></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Future Perfect Continuous</strong></td>
+                            <td>Enfatizar a DURAÇÃO de uma ação até um ponto no futuro.</td>
+                            <td>Sujeito + will have been + verbo-ing</td>
+                            <td>By December, I <span class="example-word">will have been working</span> here for 5 years. <button class="audio-btn-inline" onclick="playAudio('By December, I will have been working here for 5 years.')">🔊</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="intensive-practice-future">
+            <h2>41.1 Prática Intensiva: 100 Frases para Dominar o Futuro</h2>
+            <p>Agora, vamos praticar com exercícios que misturam esses cinco tempos verbais futuros. Preste atenção ao contexto para escolher o tempo verbal correto.</p>
+            <div class="secao-exercicios">
+                <h4>Exercício: Complete as Lacunas</h4>
+                <p>Instruções: Complete as 100 frases abaixo com a forma correta do verbo entre parênteses, usando o tempo verbal apropriado.</p>
+                <ol class="exercise-list">
+                    <li>I think it ____________ (rain) later, the sky is very dark.</li>
+                    <li>This time next week, we ____________ (relax) on the beach.</li>
+                    <li>By the end of this year, she ____________ (visit) ten countries.</li>
+                    <li>They have bought the tickets. They ____________ (travel) to Japan next month.</li>
+                    <li>Don't call me at 9 PM; I ____________ (watch) my favorite TV show.</li>
+                    <li>By the time you arrive, I ____________ (finish) cooking dinner.</li>
+                    <li>He ____________ (probably / call) you when he gets the news.</li>
+                    <li>Next year, I ____________ (study) English for five years.</li>
+                    <li>Look at that car! It ____________ (crash)!</li>
+                    <li>By 2030, scientists ____________ (find) a cure for that disease.</li>
+                    <li>This summer, they ____________ (work) at the company for a decade.</li>
+                    <li>"The phone is ringing." "Okay, I ____________ (get) it."</li>
+                    <li>We ____________ (have) a party next Saturday. Would you like to come?</li>
+                    <li>At 10 o'clock tomorrow morning, she ____________ (give) a presentation.</li>
+                    <li>By the time he is 30, he ____________ (travel) to over 20 countries.</li>
+                    <li>I'm sure she ____________ (pass) the exam; she has studied a lot.</li>
+                    <li>They ____________ (not / complete) the project by Friday.</li>
+                    <li>How long ____________ you ____________ (live) in this city by next May?</li>
+                    <li>This time next year, I ____________ (work) as an engineer.</li>
+                    <li>By the end of the course, you ____________ (learn) a lot.</li>
+                    <li>I can't meet you tomorrow. I ____________ (see) my doctor.</li>
+                    <li>She ____________ (save) enough money by the end of the year.</li>
+                    <li>When I see him tomorrow, I ____________ (tell) him the plan.</li>
+                    <li>They ____________ (build) that bridge for two years by the time it's finished.</li>
+                    <li>It's my birthday next week! I ____________ (be) 30 years old.</li>
+                    <li>He ____________ (not / fly) to London tomorrow; his flight was cancelled.</li>
+                    <li>At this time tomorrow, what ____________ you ____________ (do)?</li>
+                    <li>By next December, we ____________ (live) in our new house for a year.</li>
+                    <li>I'm very tired. I think I ____________ (go) to bed early tonight.</li>
+                    <li>They ____________ (probably / not / arrive) before 7 PM.</li>
+                    <li>In the future, cars ____________ (fly).</li>
+                    <li>We _______ (meet) at the cafe at 6 PM. Don't be late.</li>
+                    <li>By the time she finishes, she _______ (write) over 200 pages.</li>
+                    <li>At 8 PM tonight, the concert _______ (start).</li>
+                    <li>He _______ (not / play) tennis this afternoon; he has to work.</li>
+                    <li>By 10 PM, I _______ (watch) this movie for three hours.</li>
+                    <li>I hope I _______ (find) a good job after graduation.</li>
+                    <li>Look! That boy _______ (fall) off his bike.</li>
+                    <li>They _______ (get) married next June.</li>
+                    <li>When you arrive, I _______ (read) a book in the garden.</li>
+                    <li>I promise I _______ (not / tell) anyone your secret.</li>
+                    <li>By the end of the trip, we _______ (visit) five different cities.</li>
+                    <li>She _______ (learn) to drive for six months by the time she takes her test.</li>
+                    <li>It's cold in here. I _______ (close) the window.</li>
+                    <li>He _______ (be) a famous writer one day.</li>
+                    <li>This time next year, I _______ (not / work) here anymore.</li>
+                    <li>I _______ (call) you as soon as I arrive.</li>
+                    <li>By the time they get here, the food _______ (get) cold.</li>
+                    <li>They _______ (hike) for ten hours by the time they reach the summit.</li>
+                    <li>I think the president _______ (win) the election.</li>
+                    <li>She _______ (study) for her exam all night tonight.</li>
+                    <li>By 2040, they _______ (build) a colony on Mars.</li>
+                    <li>We _______ (have) a picnic on Saturday, weather permitting.</li>
+                    <li>Don't worry, I _______ (help) you with your luggage.</li>
+                    <li>By the time the course ends, I _______ (attend) every class.</li>
+                    <li>At 11 AM tomorrow, we _______ (take) our final exam.</li>
+                    <li>They _______ (finish) all their projects by the end of the month.</li>
+                    <li>She _______ (be) very successful in her career.</li>
+                    <li>He _______ (not / probably / come) to the party.</li>
+                    <li>This weekend, I _______ (relax) and doing nothing.</li>
+                    <li>In five years, I _______ (live) in this city for a decade.</li>
+                    <li>"What are your plans?" "I _______ (clean) my apartment."</li>
+                    <li>By 6 PM, she _______ (cook) for three hours.</li>
+                    <li>I'm sure you _______ (love) this new restaurant.</li>
+                    <li>The meeting _______ (take place) in Conference Room B.</li>
+                    <li>At this time next Friday, we _______ (celebrate) our anniversary.</li>
+                    <li>By the time he retires, he _______ (work) for 40 years.</li>
+                    <li>The package _______ (arrive) by Wednesday at the latest.</li>
+                    <li>I think I _______ (have) the salad for lunch.</li>
+                    <li>This tree _______ (grow) much taller in the next few years.</li>
+                    <li>By the end of the flight, I _______ (watch) three movies.</li>
+                    <li>Don't worry, the team _______ (not / lose) this game.</li>
+                    <li>He _______ (wait) for you when you get off the train.</li>
+                    <li>How long _______ they _______ (travel) by the end of their trip?</li>
+                    <li>She _______ (be) very happy when she sees her surprise.</li>
+                    <li>I _______ (start) a new diet on Monday.</li>
+                    <li>At midnight, we _______ (watch) the fireworks.</li>
+                    <li>By next month, he _______ (pay off) his car loan.</li>
+                    <li>This old computer _______ (not / work) much longer.</li>
+                    <li>In a few minutes, the sun _______ (set).</li>
+                    <li>I _______ (not / be) at home this evening.</li>
+                    <li>By the time she moves, she _______ (live) in that apartment for two years.</li>
+                    <li>He _______ (study) all day tomorrow for his big exam.</li>
+                    <li>I hope we _______ (find) a solution soon.</li>
+                    <li>This time next week, I _______ (not / worry) about exams anymore.</li>
+                    <li>By the end of the party, we _______ (eat) all the cake.</li>
+                    <li>She _______ (get) her results in a few days.</li>
+                    <li>Don't be late; the film _______ (start) at 8 PM sharp.</li>
+                    <li>I _______ (work) in the garden all afternoon, so I'll be tired.</li>
+                    <li>By the time he gets here, we _______ (wait) for him for over an hour.</li>
+                    <li>They _______ (probably / finish) the renovation by next month.</li>
+                    <li>I _______ (see) you at the meeting tomorrow.</li>
+                    <li>Look at those clouds! It _______ (rain) soon.</li>
+                    <li>By the time you read this, I _______ (arrive) in New York.</li>
+                    <li>At this time next year, she _______ (study) at a university in London.</li>
+                    <li>He _______ (be) a doctor for 20 years next month.</li>
+                    <li>We _______ (go) to the cinema tonight. Do you want to join us?</li>
+                    <li>I think she _______ (not / like) the gift.</li>
+                    <li>By the end of the week, I _______ (finish) this challenging book.</li>
+                    <li>Don't call her now; she _______ (sleep).</li>
+                </ol>
+                <details class="gabarito">
+                    <summary>Ver Respostas do Exercício</summary>
+                    <div class="gabarito-content">
+                        <p><strong>Respostas:</strong></p>
+                        <p>1. is going to rain; 2. will be relaxing; 3. will have visited; 4. are going to travel; 5. will be watching; 6. will have finished; 7. will probably call; 8. will have been studying; 9. is going to crash; 10. will have found; 11. will have been working; 12. will get; 13. are going to have / are having; 14. will be giving; 15. will have traveled; 16. will pass; 17. won't have completed; 18. will you have been living; 19. will be working; 20. will have learned; 21. am going to see / am seeing; 22. will have saved; 23. will tell; 24. will have been building; 25. will be; 26. isn't going to fly; 27. will you be doing; 28. will have been living; 29. will go; 30. probably won't arrive; 31. will fly; 32. are meeting; 33. will have written; 34. will be starting; 35. is not playing; 36. will have been watching; 37. will find; 38. is going to fall; 39. are getting; 40. will be reading; 41. won't tell; 42. will have visited; 43. will have been learning; 44. will close; 45. will be; 46. won't be working; 47. will call; 48. will have gotten; 49. will have been hiking; 50. will win; 51. will be studying; 52. will have built; 53. are going to have; 54. will help; 55. will have attended; 56. will be taking; 57. will have finished; 58. will be; 59. probably won't come; 60. am going to relax; 61. will have been living; 62. am going to clean; 63. will have been cooking; 64. will love; 65. will take place / is going to take place; 66. will be celebrating; 67. will have been working; 68. will have arrived; 69. will have; 70. is going to grow; 71. will have watched; 72. won't lose; 73. will be waiting; 74. will they have been traveling; 75. will be; 76. am going to start; 77. will be watching; 78. will have paid off; 79. isn't going to work; 80. is going to set; 81. won't be; 82. will have been living; 83. will be studying; 84. will find; 85. won't be worrying; 86. will have eaten; 87. will get / is going to get; 88. starts; 89. will be working; 90. will have been waiting; 91. will probably have finished; 92. will see; 93. is going to rain; 94. will have arrived; 95. will be studying; 96. will have been; 97. are going; 98. won't like; 99. will have finished; 100. will be sleeping.</p>
+                    </div>
+                </details>
+            </div>
+        </section>
+
+        <section id="tarefa-extra" class="extra-task">
+            <h3>Tarefa Extra ✍️</h3>
+            <h4>Translate and Interpret the Text</h4>
+            <p>Read the text below about the future plans of a tech company. Pay close attention to how the different future tenses are used to describe predictions, plans, and future milestones. Then, try to translate it into Portuguese.</p>
+            <p>
+                Our company has some exciting plans for the next five years. First, we <span class="example-word">are going to launch</span> our new flagship product, the "InnovateX," in the first quarter of next year. We believe it <span class="example-word">will revolutionize</span> the market. At this time next year, we <span class="example-word">will be presenting</span> it at the Global Tech Expo.
+                <br><br>
+                The development team is confident. By the time we launch, they <span class="example-word">will have worked</span> on the project for nearly two years. In fact, by the launch date, our lead engineer <span class="example-word">will have been designing</span> smart devices for over a decade. Her experience is invaluable.
+                <br><br>
+                Look at our current growth rate! We <span class="example-word">are going to expand</span> into the European market very soon. Our marketing team <span class="example-word">is flying</span> to Berlin next week to establish a new office. I'm sure they <span class="example-word">will do</span> a great job.
+                <br><br>
+                By 2028, we <span class="example-word">will have opened</span> offices on three different continents. It's an ambitious goal, but I think we can achieve it. I imagine that in 2030, our employees <span class="example-word">will be collaborating</span> seamlessly across different time zones. And by then, our first product, the one that started it all, <span class="example-word">will have been helping</span> customers for over fifteen years.
+                <br><br>
+                Of course, there will be challenges. "The market is very competitive." "I know, but I promise I <span class="example-word">will support</span> the team in every way I can." We have a solid plan, and if we stick to it, I believe we <span class="example-word">will succeed</span>.
+            </p>
+            <hr>
+            <h4>Quiz</h4>
+            <p>What will the team have been doing for nearly two years by the launch date of "InnovateX"?</p>
+            <ol class="quiz-options">
+                <li>They will have been opening new offices.</li>
+                <li>They will have been presenting at the Global Tech Expo.</li>
+                <li>They will have been working on the project.</li>
+                <li>They will have been flying to Berlin.</li>
+                <li>They will have been celebrating their success.</li>
+            </ol>
+            <details class="gabarito">
+                <summary>Ver Resposta do Quiz</summary>
+                <div class="gabarito-content">
+                    Resposta Correta: <strong>c) They will have been working on the project.</strong>
+                </div>
+            </details>
+        </section>
+
+        <section id="conclusao">
+            <h3>Conclusão 🥳</h3>
+            <p>Parabéns por completar esta aula intensiva de prática dos tempos futuros! Dominar o Will, Be Going To, Future Continuous, Future Perfect e Future Perfect Continuous é essencial para falar sobre o futuro com precisão.</p>
+            <p>Lembre-se que a escolha do tempo verbal futuro muitas vezes depende do que você quer enfatizar. Continue praticando para usar essas estruturas com confiança!</p>
+            <p>Na Aula 42: "Desafio de Tempos Verbais Mistos (Contextual Fluency)", vamos misturar todos os tempos verbais que aprendemos (presente, passado e futuro) em exercícios desafiadores. Até lá!</p>
+        </section>
+
+        <!-- Botão Navegação Rodapé -->
+        <a href="https://espaco-liberdade.github.io/inglesipa/" class="nav-btn">⬅ Voltar ao Menu</a>
+    </div>
+
+    <!-- SCRIPT DE ÁUDIO OTIMIZADO -->
+    <script>
+        let voices = [];
+        
+        function loadVoices() {
+            voices = window.speechSynthesis.getVoices();
+        }
+
+        loadVoices();
+
+        if (window.speechSynthesis.onvoiceschanged !== undefined) {
+            window.speechSynthesis.onvoiceschanged = loadVoices;
+        }
+
+        function playAudio(text) {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'en-US'; // Define idioma base
+                utterance.rate = 0.85; // Velocidade um pouco mais lenta para aprendizado
+
+                if (voices.length === 0) voices = window.speechSynthesis.getVoices();
+
+                // Estratégia de seleção de voz para evitar "sotaque do sistema"
+                // 1. Tenta voz específica "Google US English" (Android) ou "Samantha" (iOS) ou "Premium"
+                // 2. Tenta qualquer voz 'en-US' que não seja localService (geralmente melhores)
+                // 3. Tenta qualquer voz 'en-US'
+                // 4. Tenta qualquer voz que comece com 'en'
+                
+                let targetVoice = voices.find(voice => 
+                    (voice.name.includes('Google') && voice.lang === 'en-US') || 
+                    (voice.name.includes('Premium') && voice.lang === 'en-US') || 
+                    (voice.name.includes('Samantha') && voice.lang === 'en-US')
+                );
+
+                if (!targetVoice) {
+                    targetVoice = voices.find(voice => voice.lang === 'en-US' && !voice.localService);
+                }
+
+                if (!targetVoice) {
+                    targetVoice = voices.find(voice => voice.lang === 'en-US');
+                }
+
+                if (!targetVoice) {
+                    targetVoice = voices.find(voice => voice.lang.startsWith('en'));
+                }
+
+                if (targetVoice) {
+                    utterance.voice = targetVoice;
+                    // Força o idioma da voz encontrada para garantir
+                    utterance.lang = targetVoice.lang; 
+                }
+
+                window.speechSynthesis.speak(utterance);
+            } else {
+                alert("Desculpe, seu navegador não suporta a reprodução de áudio.");
+            }
+        }
+    </script>
+</body>
+</html>
