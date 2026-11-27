@@ -3,210 +3,1064 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Aula 41: Prática Intensiva de Tempos Futuros (Nível Intermediário)</title>
+    <title>Aula 41: Prática Intensiva de Tempos Futuros (Nível Intermediário) | Método IPA</title>
+
+    <!-- Fontes do Google -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+
     <style>
-        /* --- RESET E BASE --- */
-        * { box-sizing: border-box; }
+        /* --- VARIÁVEIS E BASE --- */
+        :root {
+            --navy: #20344b;
+            --blue: #2980b9;
+            --teal: #16a085;
+            --purple: #8e44ad;
+            --amber: #d35400;
+            --crimson: #c0392b;
+            --gold-bg: #fffbeb;
+            --gold-border: #f59e0b;
+            --ink: #243140;
+            --muted: #64748b;
+            --line: #e2e8f0;
+            --bg: #edf2f7;
+            --paper: #ffffff;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        /* Travamento real de rolagem durante a escrita/desenho no celular e tablet */
+        html.drawing-locked,
+        body.drawing-locked {
+            overflow: hidden !important;
+            overscroll-behavior: none !important;
+            touch-action: none !important;
+        }
+
         body {
             font-family: 'Inter', sans-serif;
             line-height: 1.6;
-            margin: 0;
-            padding: 0;
-            background-color: #f0f2f5;
-            color: #333;
+            background-color: var(--bg);
+            color: var(--ink);
             -webkit-font-smoothing: antialiased;
+            padding: 20px 10px 120px 10px;
         }
 
         .container {
-            max-width: 800px;
+            position: relative;
+            max-width: 1060px;
             margin: 0 auto;
-            background: #fff;
-            padding: 20px 15px;
-            min-height: 100vh;
-            box-shadow: 0 0 20px rgba(0,0,0,0.05);
+            background: var(--paper);
+            padding: 30px;
+            border-radius: 14px;
+            box-shadow: 0 5px 24px rgba(32, 52, 75, 0.09);
+            overflow: visible;
+        }
+
+        /* --- CAMADA VETORIAL DE DESENHO (CANETA / FORMAS / CARIMBOS SOBRE O LIVRO) --- */
+        #drawLayer {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 40;
+            pointer-events: none;
+            overflow: visible;
+            border-radius: 14px;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        #drawLayer.active-pen {
+            pointer-events: auto;
+            touch-action: none;
+            cursor: crosshair;
+        }
+
+        #drawLayer.active-stamp {
+            pointer-events: auto;
+            touch-action: none;
+            cursor: copy;
+        }
+
+        #drawLayer.active-eraser {
+            pointer-events: auto;
+            touch-action: none;
+            cursor: cell;
+        }
+
+        #drawLayer.hidden-strokes {
+            opacity: 0;
+        }
+
+        .stroke-highlighter {
+            mix-blend-mode: multiply;
+        }
+
+        /* --- BANNER DE CONTINUIDADE DO MÓDULO 8 --- */
+        .module-welcome {
+            background: linear-gradient(135deg, #c0392b 0%, #e74c3c 100%);
+            color: #ffffff;
+            padding: 20px 24px;
+            margin-bottom: 24px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 4px 16px rgba(192, 57, 43, 0.22);
+            page-break-inside: avoid;
+        }
+        .module-welcome h2 {
+            color: #ffffff;
+            margin: 0 0 6px 0;
+            border: none;
+            padding: 0;
+            font-size: 1.4rem;
+        }
+        .module-welcome p {
+            color: #fff5f5;
+            margin: 0;
+            font-size: 0.95rem;
         }
 
         /* --- TIPOGRAFIA --- */
         h1 {
-            color: #2c3e50;
+            color: var(--navy);
             text-align: center;
-            font-size: 1.5rem;
-            margin-bottom: 25px;
+            font-size: 1.85rem;
+            margin-bottom: 18px;
             padding-bottom: 15px;
-            border-bottom: 3px solid #3498db;
+            border-bottom: 3px solid var(--blue);
             line-height: 1.3;
         }
-        
-        h2, h3, h4 { color: #2c3e50; margin-top: 25px; }
-        h3 { color: #34495e; font-size: 1.25rem; border-left: 4px solid #3498db; padding-left: 10px; }
-        h4 { color: #c0392b; font-size: 1.1rem; margin-bottom: 10px; }
-        
-        p, li { font-size: 1rem; margin-bottom: 10px; }
-        
-        .emoji-large { font-size: 1.5rem; }
-        .emoji-small { font-size: 1.2rem; }
 
-        /* --- DESTAQUES E CAIXAS --- */
-        .module-welcome {
-            background-color: #e74c3c;
-            color: white;
-            padding: 20px;
-            margin-bottom: 30px;
-            border-radius: 8px;
-            text-align: center;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-        }
-        .module-welcome h2 {
-            color: white;
-            margin-top: 0;
-            border-bottom: none;
-            font-size: 1.3rem;
-        }
-
-        .theme-intro, .nota-gramatical, .nota-dica, .secao-exercicios, .extra-task {
-            padding: 15px;
-            margin: 15px 0;
-            border-radius: 8px;
-            border-left: 5px solid transparent;
-        }
-
-        .theme-intro { background-color: #eaf2f8; border-left-color: #3498db; }
-        .nota-gramatical { background-color: #ecf0f1; border-left-color: #f39c12; }
-        .nota-dica { background-color: #e8f6f3; border-left-color: #16a085; }
-        .extra-task { background-color: #f5eef8; border-left-color: #9b59b6; }
-        .secao-exercicios { background-color: #fff8e1; border-left-color: #f39c12; }
-
-        .example-word { color: #2980b9; font-weight: 700; }
-        
-        /* --- BOTÃO DE NAVEGAÇÃO --- */
-        .nav-btn {
+        .subtitle {
             display: block;
-            width: 100%;
-            background-color: #34495e;
-            color: white;
-            text-align: center;
-            padding: 12px;
-            margin: 10px 0;
-            text-decoration: none;
-            border-radius: 8px;
-            font-weight: bold;
-            border: none;
-            cursor: pointer;
-            transition: background-color 0.3s;
+            font-size: 0.98rem;
+            font-weight: 500;
+            color: var(--muted);
+            margin-top: 6px;
         }
-        .nav-btn:hover { background-color: #2c3e50; }
 
-        /* --- TABELAS OTIMIZADAS PARA MOBILE --- */
+        h2 {
+            color: var(--navy);
+            margin-top: 36px;
+            margin-bottom: 14px;
+            font-size: 1.45rem;
+            border-bottom: 2px solid #ebf5fb;
+            padding-bottom: 8px;
+            page-break-after: avoid;
+        }
+
+        h3 {
+            color: #1f618d;
+            font-size: 1.22rem;
+            margin-top: 28px;
+            margin-bottom: 12px;
+            border-left: 4px solid var(--blue);
+            padding-left: 12px;
+            page-break-after: avoid;
+        }
+
+        h4 {
+            color: #c0392b;
+            font-size: 1.05rem;
+            margin: 16px 0 10px 0;
+        }
+
+        p, li { font-size: 0.98rem; margin-bottom: 10px; color: #374151; }
+        ul, ol { padding-left: 22px; margin-bottom: 14px; }
+
+        .emoji-large { font-size: 1.35rem; }
+        .emoji-small { font-size: 1.15rem; }
+
+        /* --- BARRAS DE AÇÃO (TOPO, FERRAMENTAS E RODAPÉ) --- */
+        .top-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 18px;
+            position: relative;
+            z-index: 45;
+        }
+
+        .nav-btn, .pdf-btn {
+            flex: 1;
+            min-width: 220px;
+            border: none;
+            border-radius: 8px;
+            padding: 13px 16px;
+            font-weight: 700;
+            font-size: 0.96rem;
+            cursor: pointer;
+            transition: opacity 0.2s, transform 0.1s;
+            font-family: 'Inter', sans-serif;
+        }
+        .nav-btn:hover, .pdf-btn:hover { opacity: 0.92; }
+        .nav-btn:active, .pdf-btn:active { transform: scale(0.99); }
+        .nav-btn { background-color: var(--navy); color: #fff; }
+        .pdf-btn { background-color: var(--teal); color: #fff; }
+
+        .notes-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+            background: #f8fafc;
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            padding: 12px 15px;
+            margin: 16px 0 22px 0;
+            position: relative;
+            z-index: 45;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
+        }
+
+        .notes-toolbar-status {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--navy);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-right: auto;
+        }
+
+        .toolbar-btn {
+            border: 1px solid #cbd5e1;
+            background: #fff;
+            color: var(--navy);
+            border-radius: 7px;
+            padding: 7px 12px;
+            font-size: 0.83rem;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.15s;
+        }
+        .toolbar-btn:hover { background: #ebf5fb; border-color: var(--blue); color: var(--blue); }
+        .toolbar-btn.danger:hover { background: #fef2f2; border-color: #ef4444; color: #dc2626; }
+        .toolbar-btn.pen-cta {
+            background: linear-gradient(135deg, #2563eb, #1d4ed8);
+            color: #fff;
+            border-color: #1d4ed8;
+        }
+        .toolbar-btn.pen-cta:hover { background: #1e40af; color: #fff; }
+
+        /* --- BALÃO FLUTUANTE INTELIGENTE (ACIONA CANETA + TRAVA TELA / DESTRAVA TELA) --- */
+        .pen-fab {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 120;
+            background: linear-gradient(135deg, #2563eb, #1d4ed8);
+            color: #fff;
+            border: 2px solid rgba(255, 255, 255, 0.25);
+            border-radius: 999px;
+            padding: 13px 20px;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.94rem;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 8px 24px rgba(37, 99, 235, 0.42);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: transform 0.15s, background 0.2s, top 0.2s, bottom 0.2s;
+            touch-action: manipulation;
+        }
+        .pen-fab:hover { transform: translateY(-2px); }
+
+        .pen-fab.is-locked-mode {
+            top: 14px;
+            bottom: auto;
+            right: 14px;
+            background: linear-gradient(135deg, #059669, #10b981);
+            box-shadow: 0 8px 24px rgba(16, 185, 129, 0.48);
+            border-color: #a7f3d0;
+            animation: gentlePulse 2.2s infinite;
+        }
+
+        @keyframes gentlePulse {
+            0%, 100% { box-shadow: 0 6px 20px rgba(16, 185, 129, 0.45); }
+            50% { box-shadow: 0 6px 28px rgba(16, 185, 129, 0.78); }
+        }
+
+        /* --- PAINEL FLUTUANTE DE FERRAMENTAS (CANETA, FORMAS E CARIMBOS) --- */
+        .pen-dock {
+            position: fixed;
+            bottom: 12px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 110;
+            background: rgba(15, 23, 42, 0.96);
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 16px;
+            padding: 10px 12px;
+            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.38);
+            display: none;
+            flex-direction: column;
+            gap: 7px;
+            width: min(97vw, 860px);
+            backdrop-filter: blur(10px);
+            touch-action: manipulation;
+        }
+        .pen-dock.open { display: flex; }
+
+        .pen-dock-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .pen-mode-banner {
+            font-size: 0.78rem;
+            color: #fde68a;
+            text-align: center;
+            font-weight: 600;
+            line-height: 1.35;
+        }
+
+        .dock-btn {
+            border: 1px solid rgba(255,255,255,0.2);
+            background: rgba(255,255,255,0.09);
+            color: #f8fafc;
+            border-radius: 8px;
+            padding: 7px 10px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.15s;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .dock-btn:hover { background: rgba(255,255,255,0.2); }
+        .dock-btn.active {
+            background: #2563eb;
+            border-color: #60a5fa;
+            color: #fff;
+            box-shadow: 0 0 0 2px rgba(96, 165, 250, 0.38);
+        }
+        .dock-btn.active-hl {
+            background: #ca8a04;
+            border-color: #fde047;
+            color: #fff;
+        }
+        .dock-btn.active-shape {
+            background: #7c3aed;
+            border-color: #c4b5fd;
+            color: #fff;
+            box-shadow: 0 0 0 2px rgba(196, 181, 253, 0.35);
+        }
+        .dock-btn.active-stamp {
+            background: #0d9488;
+            border-color: #5eead4;
+            color: #fff;
+            box-shadow: 0 0 0 2px rgba(94, 234, 212, 0.35);
+        }
+        .dock-btn.active-er {
+            background: #dc2626;
+            border-color: #fca5a5;
+            color: #fff;
+        }
+        .dock-btn.exit-btn {
+            background: #10b981;
+            border-color: #6ee7b7;
+            color: #052e16;
+        }
+        .dock-btn.exit-btn:hover { background: #34d399; }
+
+        .color-swatch {
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            border: 2px solid rgba(255,255,255,0.45);
+            cursor: pointer;
+            transition: transform 0.15s, border-color 0.15s;
+        }
+        .color-swatch:hover { transform: scale(1.12); }
+        .color-swatch.selected {
+            border: 3px solid #fff;
+            transform: scale(1.18);
+            box-shadow: 0 0 0 2px #3b82f6;
+        }
+
+        .size-pill {
+            border: 1px solid rgba(255,255,255,0.22);
+            background: rgba(255,255,255,0.08);
+            color: #e2e8f0;
+            border-radius: 6px;
+            padding: 5px 8px;
+            font-size: 0.74rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .size-pill.selected { background: #fff; color: #0f172a; }
+
+        .dock-divider {
+            width: 1px;
+            height: 22px;
+            background: rgba(255,255,255,0.2);
+            margin: 0 2px;
+        }
+
+        /* CONFIRMAÇÃO INLINE (SEM ALERT/CONFIRM) */
+        .inline-confirm {
+            display: none;
+            width: 100%;
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            border-radius: 8px;
+            padding: 10px 14px;
+            margin-top: 6px;
+            font-size: 0.88rem;
+            color: #991b1b;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .inline-confirm.show { display: flex; }
+        .confirm-yes {
+            background: #dc2626;
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            padding: 6px 12px;
+            font-weight: 700;
+            cursor: pointer;
+            font-size: 0.83rem;
+        }
+        .confirm-no {
+            background: #fff;
+            color: #374151;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            padding: 6px 12px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 0.83rem;
+        }
+
+        .toast-banner {
+            display: none;
+            background: #e8f8f5;
+            border: 1px solid #a3e4d7;
+            color: #0e6251;
+            padding: 9px 14px;
+            border-radius: 8px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            margin: 10px 0;
+            text-align: center;
+            position: relative;
+            z-index: 45;
+        }
+        .toast-banner.show { display: block; }
+
+        /* --- CAIXAS DE DESTAQUE --- */
+        .theme-intro, .nota-gramatical, .nota-dica, .secao-exercicios, .extra-task {
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+            border-left: 5px solid transparent;
+            page-break-inside: avoid;
+        }
+
+        .theme-intro { background-color: #ebf5fb; border-left-color: var(--blue); }
+        .nota-gramatical { background-color: #fef9e7; border-left-color: #f39c12; }
+        .nota-dica { background-color: #e8f8f5; border-left-color: var(--teal); }
+        .extra-task { background-color: #f5eef8; border-left-color: var(--purple); }
+        .secao-exercicios { background-color: #fff8eb; border-left-color: var(--amber); page-break-inside: auto; }
+
+        .example-word {
+            color: var(--blue);
+            font-weight: 700;
+            background: #eaf4fc;
+            padding: 1px 5px;
+            border-radius: 4px;
+        }
+
+        /* --- BARRA DE CONTROLE DOS 100 EXERCÍCIOS --- */
+        .practice-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+            background: #ffffff;
+            border: 1px solid #fed7aa;
+            border-radius: 10px;
+            padding: 11px 14px;
+            margin: 12px 0 16px 0;
+            position: relative;
+            z-index: 42;
+        }
+        .practice-score {
+            font-weight: 800;
+            color: var(--teal);
+            font-size: 0.88rem;
+            margin-left: auto;
+        }
+
+        /* --- ITENS DOS 100 EXERCÍCIOS INTERATIVOS --- */
+        .drill-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .drill-item {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 9px;
+            padding: 11px 13px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            page-break-inside: avoid;
+            transition: border-color 0.2s;
+        }
+        .drill-item.is-correct {
+            border-color: #22c55e;
+            background: #f0fdf4;
+        }
+        .drill-item.is-wrong {
+            border-color: #ef4444;
+            background: #fef2f2;
+        }
+
+        .drill-top {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .drill-sentence {
+            flex: 1;
+            min-width: 240px;
+            font-size: 0.96rem;
+            color: var(--navy);
+            line-height: 1.8;
+        }
+
+        .drill-actions {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-shrink: 0;
+        }
+
+        .num-badge {
+            display: inline-block;
+            background: var(--blue);
+            color: #fff;
+            font-weight: 700;
+            font-size: 0.75rem;
+            padding: 2px 7px;
+            border-radius: 12px;
+            margin-right: 6px;
+            vertical-align: middle;
+        }
+
+        .drill-input {
+            border: none;
+            border-bottom: 2px solid var(--blue);
+            background: #f8fafc;
+            padding: 2px 7px;
+            margin: 0 3px;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.93rem;
+            font-weight: 700;
+            color: #1d4ed8;
+            min-width: 125px;
+            max-width: 230px;
+            border-radius: 4px 4px 0 0;
+            transition: border-color 0.15s, background 0.15s;
+        }
+        .drill-input:focus {
+            outline: none;
+            background: #eff6ff;
+            border-color: var(--teal);
+        }
+        .drill-input.correct-inp {
+            border-color: #16a34a;
+            color: #15803d;
+            background: #dcfce7;
+        }
+        .drill-input.wrong-inp {
+            border-color: #dc2626;
+            color: #b91c1c;
+            background: #fee2e2;
+        }
+
+        .verb-hint {
+            color: #64748b;
+            font-size: 0.86rem;
+            font-style: italic;
+        }
+
+        .mini-check-btn {
+            border: 1px solid #cbd5e1;
+            background: #f8fafc;
+            color: var(--navy);
+            border-radius: 6px;
+            padding: 5px 9px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.15s;
+        }
+        .mini-check-btn:hover { background: #e0f2fe; border-color: var(--blue); color: var(--blue); }
+
+        .mini-audio-btn {
+            border: 1px solid #b7e1dc;
+            border-radius: 6px;
+            background: #e4f3f1;
+            color: #12675e;
+            padding: 5px 9px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.15s;
+        }
+        .mini-audio-btn:hover:not(:disabled) { background: var(--teal); color: #fff; }
+        .mini-audio-btn.locked {
+            background: #f1f5f9;
+            color: #94a3b8;
+            border-color: #e2e8f0;
+            cursor: not-allowed;
+            font-weight: 600;
+        }
+
+        .drill-feedback {
+            font-size: 0.82rem;
+            padding: 5px 9px;
+            border-radius: 6px;
+            background: #f8fafc;
+            border-left: 3px solid var(--blue);
+            color: #334155;
+            display: none;
+        }
+        .drill-feedback.show { display: block; }
+
+        /* --- BLOCO DE OBSERVAÇÕES DO ALUNO (AUTO-SAVE) --- */
+        .obs-box {
+            margin: 18px 0 28px 0;
+            background: var(--gold-bg);
+            border: 1px solid #fde68a;
+            border-left: 5px solid var(--gold-border);
+            border-radius: 10px;
+            padding: 14px 16px;
+            page-break-inside: avoid;
+        }
+
+        .obs-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+
+        .obs-title {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: #92400e;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .obs-save-badge {
+            font-size: 0.76rem;
+            font-weight: 700;
+            color: #0f766e;
+            background: #ccfbf1;
+            padding: 2px 8px;
+            border-radius: 12px;
+            opacity: 0;
+            transition: opacity 0.25s ease;
+        }
+        .obs-save-badge.visible { opacity: 1; }
+
+        .obs-textarea {
+            width: 100%;
+            min-height: 76px;
+            resize: vertical;
+            padding: 10px 12px;
+            border: 1px solid #fcd34d;
+            border-radius: 8px;
+            background: #ffffff;
+            color: #1f2937;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.93rem;
+            line-height: 1.5;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .obs-textarea:focus {
+            outline: none;
+            border-color: #d97706;
+            box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.18);
+        }
+
+        .obs-textarea::placeholder { color: #9ca3af; font-style: italic; }
+
+        .obs-print-mirror {
+            display: none;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            font-size: 9.2pt;
+            color: #1f2937;
+            background: #ffffff;
+            border: 1px dashed #d97706;
+            border-radius: 6px;
+            padding: 8px 10px;
+            line-height: 1.45;
+        }
+
+        /* --- BOTÕES DE ÁUDIO --- */
+        .audio-btn-inline {
+            background: #eef6fc;
+            border: 1px solid #cce3f6;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 0.96rem;
+            width: 30px;
+            height: 30px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            vertical-align: middle;
+            margin-left: 6px;
+            transition: transform 0.1s, background-color 0.2s;
+        }
+        .audio-btn-inline:hover { background: var(--blue); color: #fff; }
+        .audio-btn-inline:active { transform: scale(0.9); }
+
+        .audio-btn-pill {
+            background: #ebf5fb;
+            border: 1px solid #93c5fd;
+            color: #1d4ed8;
+            border-radius: 8px;
+            padding: 6px 12px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.15s;
+        }
+        .audio-btn-pill:hover { background: var(--blue); color: #fff; }
+        .audio-btn-pill.stop { background: #dc2626; border-color: #dc2626; color: #fff; }
+
+        /* --- BARRA DE PESQUISA --- */
+        .search-box { margin: 12px 0 14px 0; }
+        .search-input {
+            width: 100%;
+            padding: 11px 15px;
+            font-size: 0.96rem;
+            border: 2px solid #cbd5e1;
+            border-radius: 8px;
+            font-family: 'Inter', sans-serif;
+            transition: border-color 0.2s;
+        }
+        .search-input:focus { outline: none; border-color: var(--blue); }
+
+        /* --- TABELAS --- */
         .table-responsive-wrapper {
             width: 100%;
             overflow-x: auto;
-            margin-bottom: 20px;
-            border-radius: 8px;
-            border: 1px solid #eee;
+            -webkit-overflow-scrolling: touch;
+            margin: 14px 0 22px 0;
+            border-radius: 10px;
+            border: 1px solid var(--line);
+            box-shadow: 0 2px 6px rgba(0,0,0,0.03);
         }
 
         table {
             width: 100%;
             border-collapse: collapse;
-            min-width: 100%; 
+            min-width: 640px;
         }
 
         th {
-            background-color: #34495e;
+            background-color: var(--navy);
             color: white;
-            padding: 10px;
-            font-size: 0.9rem;
+            padding: 12px 14px;
+            font-size: 0.88rem;
             text-align: left;
+            font-weight: 600;
         }
 
         td {
-            padding: 12px 10px;
-            border-bottom: 1px solid #eee;
+            padding: 13px 14px;
+            border-bottom: 1px solid #eef2f6;
             vertical-align: top;
+            font-size: 0.94rem;
         }
 
-        tr:nth-child(even) { background-color: #f9f9f9; }
+        tr:nth-child(even) { background-color: #fafcfe; }
+        tr:hover { background-color: #f0f7ff; }
 
-        /* --- BOTÃO DE ÁUDIO GERAL --- */
-        .audio-btn-inline {
-            background: none;
-            border: none;
-            cursor: pointer;
-            font-size: 1.2rem;
-            vertical-align: middle;
-            margin-left: 5px;
-            padding: 0 5px;
+        /* --- HISTÓRIA E QUIZ INTERATIVO --- */
+        .story-card {
+            background: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            border: 1px solid #e9d5ff;
+            margin: 14px 0 20px 0;
         }
 
-        /* --- LISTAS E EXERCÍCIOS --- */
-        .exercise-list {
-            list-style-type: decimal;
-            padding-left: 20px;
-        }
-        .exercise-list li {
-            margin-bottom: 10px;
+        .story-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 12px;
             padding-bottom: 10px;
-            border-bottom: 1px dashed #eee;
+            border-bottom: 1px solid #f3e8ff;
         }
 
-        /* --- GABARITO (DETAILS/SUMMARY) --- */
-        details.gabarito {
-            margin-top: 20px;
-            background: #f8f9fa;
+        .quiz-container {
+            background: #fff;
             border: 1px solid #ddd;
+            border-radius: 10px;
+            padding: 18px;
+            margin-top: 14px;
+            page-break-inside: avoid;
+        }
+
+        .quiz-question { margin-bottom: 16px; padding-bottom: 14px; border-bottom: 1px solid #eee; }
+        .quiz-question:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+
+        .quiz-btn {
+            display: block;
+            width: 100%;
+            text-align: left;
+            padding: 11px 14px;
+            margin: 7px 0;
+            border: 2px solid #e2e8f0;
+            background-color: #f8fafc;
             border-radius: 8px;
-            padding: 10px;
-        }
-        
-        details.gabarito summary {
-            font-weight: bold;
+            font-size: 0.94rem;
             cursor: pointer;
-            color: #2c3e50;
-            padding: 10px;
+            transition: all 0.2s;
+            font-family: 'Inter', sans-serif;
+            color: var(--ink);
+        }
+        .quiz-btn:hover:not(:disabled) { border-color: var(--purple); background-color: #faf5ff; }
+        .quiz-btn.correct { background-color: #dcfce7; border-color: #16a34a; color: #14532d; font-weight: 700; }
+        .quiz-btn.incorrect { background-color: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
+        .quiz-feedback {
+            margin-top: 8px;
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            display: none;
+        }
+
+        /* --- GABARITO COMPLETO COM ÁUDIO --- */
+        details.gabarito {
+            margin-top: 18px;
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        details.gabarito summary {
+            font-weight: 700;
+            cursor: pointer;
+            color: var(--navy);
+            padding: 13px 16px;
             list-style: none;
+            background: #f1f5f9;
         }
-        
-        details.gabarito summary::after { content: " 👇"; }
+        details.gabarito summary::after { content: " 👇"; float: right; }
         details.gabarito[open] summary::after { content: " 👆"; }
-
         .gabarito-content {
-            padding: 15px;
-            border-top: 1px solid #ddd;
-            color: #555;
-            font-size: 0.95rem;
-            line-height: 1.8;
+            padding: 14px 16px;
+            border-top: 1px solid #cbd5e1;
+            background: #fff;
+            font-size: 0.88rem;
+        }
+        .answer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 8px;
+            margin-top: 10px;
+        }
+        .answer-card {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 7px 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+        .answer-card-text { min-width: 0; }
+
+        /* --- RESPONSIVIDADE MOBILE --- */
+        @media (max-width: 720px) {
+            body { padding: 10px 6px 140px 6px; }
+            .container { padding: 16px 14px; border-radius: 10px; }
+            h1 { font-size: 1.4rem; }
+            h2 { font-size: 1.25rem; }
+            h3 { font-size: 1.1rem; }
+            .drill-input { min-width: 95px; max-width: 175px; }
+            .pen-fab { bottom: 14px; right: 14px; padding: 10px 15px; font-size: 0.85rem; }
+            .pen-dock { padding: 8px 8px; gap: 6px; }
+            .dock-btn { padding: 6px 8px; font-size: 0.74rem; }
+            .answer-grid { grid-template-columns: 1fr; }
         }
 
-        .quiz-options {
-            list-style-type: lower-alpha;
-            padding-left: 20px;
+        /* --- IMPRESSÃO A4 EM PDF (COM AS OBSERVAÇÕES, FORMAS E CARIMBOS!) --- */
+        @page { size: A4 portrait; margin: 10mm; }
+        @media print {
+            html, body { overflow: visible !important; background-color: #fff; padding: 0; font-size: 9pt; }
+            .container { box-shadow: none; max-width: 100%; padding: 0; border-radius: 0; }
+            .top-actions, .notes-toolbar, .pen-fab, .pen-dock, .audio-btn-inline, .audio-btn-pill, .mini-check-btn, .mini-audio-btn, .search-box, .practice-bar, .obs-save-badge, .toast-banner {
+                display: none !important;
+            }
+            .obs-textarea { display: none !important; }
+            .obs-box.empty-note { display: none !important; }
+            .obs-box.has-note { display: block !important; background: #fffbeb !important; border: 1px solid #f59e0b !important; padding: 8px 10px; margin: 8px 0 14px 0; }
+            .obs-box.has-note .obs-print-mirror { display: block !important; }
+            .drill-item { padding: 5px 8px; border: 0; border-bottom: 1px solid #e2e8f0; border-radius: 0; }
+            .drill-sentence { font-size: 8.5pt; line-height: 1.5; }
+            .drill-input { background: transparent; border-bottom: 1px solid #475569; min-width: 75px; }
+            tr, .module-welcome, .theme-intro, .nota-dica, .extra-task, .quiz-container {
+                page-break-inside: avoid;
+            }
+            * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
         }
     </style>
 </head>
 <body>
+    <!-- BALÃO FLUTUANTE INTELIGENTE: ATIVA A CANETA (TRAVANDO A TELA) / DESTRAVA A TELA -->
+    <button id="penFab" class="pen-fab" onclick="togglePenMode()" title="Ativar ou sair do modo de desenho (trava a tela para não rolar no celular/tablet)">
+        ✏️ Caneta / Formas
+    </button>
 
-    <div class="container">
-        <!-- Botão Navegação Topo -->
-        <a href="https://espaco-liberdade.github.io/inglesipa/" class="nav-btn">⬅ Voltar ao Menu</a>
-
-        <div class="module-welcome">
-            <h2>Boas-vindas ao Módulo 8: Prática Integrada e Desafios – Rumo à Fluência! <span class="emoji-large">🚀🎯</span></h2>
-            <p>Neste módulo final, nosso foco será consolidar tudo o que você aprendeu, com muita prática integrada dos tempos verbais e estruturas mais complexas. Vamos enfrentar desafios que simulam situações reais de comunicação, preparando você para usar o inglês com mais confiança e naturalidade.</p>
+    <!-- PAINEL FLUTUANTE COMPLETO: CANETA, MARCA-TEXTO, FORMAS GEOMÉTRICAS E CARIMBOS -->
+    <div id="penDock" class="pen-dock" role="toolbar" aria-label="Ferramentas de desenho, formas e carimbos sobre a aula">
+        <div id="penModeBanner" class="pen-mode-banner">
+            🔒 Tela TRAVADA para desenhar — Sem rolagem acidental no celular/tablet! Clique em "🔓 Destravar Tela" (ou ESC) para voltar a rolar.
         </div>
 
-        <h1>Aula 41: Prática Intensiva de Tempos Futuros (Nível Intermediário) <span class="emoji-large">🚀🔮</span><br><span style="font-size: 0.8em; font-weight: normal;">(Intensive Practice of Future Tenses (Intermediate Level))</span></h1>
+        <!-- LINHA 1: ESCRITA, FORMAS GEOMÉTRICAS E CARIMBOS PRONTOS -->
+        <div class="pen-dock-row">
+            <button id="tool-pen" class="dock-btn active" onclick="setDrawTool('pen')" title="Desenho livre">✏️ Caneta</button>
+            <button id="tool-highlighter" class="dock-btn" onclick="setDrawTool('highlighter')" title="Marca-texto translúcido">🖍️ Grifar</button>
+            <span class="dock-divider"></span>
+            <button id="tool-rect" class="dock-btn" onclick="setDrawTool('rect')" title="Arraste para desenhar um retângulo">▭ Retângulo</button>
+            <button id="tool-ellipse" class="dock-btn" onclick="setDrawTool('ellipse')" title="Arraste para circular uma palavra ou frase">◯ Círculo</button>
+            <button id="tool-arrow" class="dock-btn" onclick="setDrawTool('arrow')" title="Arraste para apontar com uma seta fina">↗ Seta</button>
+            <span class="dock-divider"></span>
+            <button id="tool-stamp-question" class="dock-btn" onclick="setDrawTool('stamp-question')" title="Toque no texto para carimbar uma interrogação">❓</button>
+            <button id="tool-stamp-x" class="dock-btn" onclick="setDrawTool('stamp-x')" title="Toque no texto para carimbar um X">✖️</button>
+            <button id="tool-stamp-check" class="dock-btn" onclick="setDrawTool('stamp-check')" title="Toque no texto para carimbar um visto de correto">✔️</button>
+            <span class="dock-divider"></span>
+            <button id="tool-eraser" class="dock-btn" onclick="setDrawTool('eraser')" title="Toque ou arraste sobre qualquer desenho/forma para apagar">🧹 Borracha</button>
+        </div>
+
+        <!-- LINHA 2: CORES, ESPESSURA E AÇÕES -->
+        <div class="pen-dock-row">
+            <button class="color-swatch selected" data-color="#e11d48" style="background:#e11d48;" onclick="setDrawColor('#e11d48', this)" title="Vermelho"></button>
+            <button class="color-swatch" data-color="#2563eb" style="background:#2563eb;" onclick="setDrawColor('#2563eb', this)" title="Azul"></button>
+            <button class="color-swatch" data-color="#16a34a" style="background:#16a34a;" onclick="setDrawColor('#16a34a', this)" title="Verde"></button>
+            <button class="color-swatch" data-color="#facc15" style="background:#facc15;" onclick="setDrawColor('#facc15', this)" title="Amarelo"></button>
+            <button class="color-swatch" data-color="#9333ea" style="background:#9333ea;" onclick="setDrawColor('#9333ea', this)" title="Roxo"></button>
+            <button class="color-swatch" data-color="#1e293b" style="background:#1e293b;" onclick="setDrawColor('#1e293b', this)" title="Preto"></button>
+
+            <span class="dock-divider"></span>
+
+            <button class="size-pill" data-size="2.5" onclick="setPenSize(2.5, this)">Fina</button>
+            <button class="size-pill selected" data-size="4" onclick="setPenSize(4, this)">Média</button>
+            <button class="size-pill" data-size="7" onclick="setPenSize(7, this)">Grossa</button>
+
+            <span class="dock-divider"></span>
+
+            <button class="dock-btn" onclick="undoLastStroke()" title="Desfazer último traço ou forma">↩️ Desfazer</button>
+            <button id="toggleVisBtn" class="dock-btn" onclick="toggleDrawingsVisibility()">👁️ Ocultar</button>
+            <button class="dock-btn" onclick="showClearDrawConfirm()">🗑️ Limpar</button>
+            <button class="dock-btn exit-btn" onclick="closePenDock()">🔓 Destravar Tela</button>
+        </div>
+
+        <div id="clearDrawConfirm" class="inline-confirm" style="margin-top:2px;">
+            <span><strong>Apagar todos os desenhos e formas?</strong> Suas observações escritas e respostas serão mantidas.</span>
+            <div style="display:flex; gap:8px;">
+                <button class="confirm-yes" onclick="confirmClearDrawings()">Sim, apagar desenhos</button>
+                <button class="confirm-no" onclick="hideClearDrawConfirm()">Cancelar</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="container" id="lessonBook">
+        <!-- CAMADA SVG TRANSPARENTE PARA DESENHO, FORMAS E CARIMBOS SOBRE O LIVRO -->
+        <svg id="drawLayer" xmlns="http://www.w3.org/2000/svg"></svg>
+
+        <!-- BOTÕES SUPERIORES: MENU PRINCIPAL + PDF -->
+        <div class="top-actions">
+            <button class="nav-btn" onclick="location.href='https://espaco-liberdade.github.io/inglesipa/'">← Voltar ao Menu Principal</button>
+            <button class="pdf-btn" onclick="printWithNotes()">📄 Salvar como PDF (A4) com Marcações</button>
+        </div>
+
+        <!-- BANNER DO MÓDULO 8 -->
+        <div class="module-welcome">
+            <h2>Módulo 8: Prática Integrada e Desafios – Rumo à Fluência! <span class="emoji-large">🚀🎯</span></h2>
+            <p>Seguindo nossa jornada intensiva: após revisar os tempos presentes (Aula 39) e passados (Aula 40), hoje é a vez de dominar completamente todas as formas de falar sobre o futuro!</p>
+        </div>
+
+        <h1>
+            Aula 41: Prática Intensiva de Tempos Futuros (Nível Intermediário) <span class="emoji-large">🚀🔮</span>
+            <span class="subtitle">(Intensive Practice of Future Tenses – Intermediate Level | Método IPA)</span>
+        </h1>
 
         <div class="theme-intro">
-            <p>Olá! Bem-vindo(a) à Aula 41! <span class="emoji-small">✨</span></p>
-            <p>Nesta aula, vamos consolidar seu conhecimento sobre os tempos futuros. Faremos uma revisão intensiva do <strong>Will (Future Simple), Be Going To, Future Continuous, Future Perfect Simple e Future Perfect Continuous</strong>. O objetivo é que você se sinta confiante para falar sobre previsões, planos, ações contínuas no futuro, ações concluídas antes de um ponto futuro e a duração de ações até um ponto no futuro. Prepare-se para muitos exercícios e para dominar a arte de falar sobre o amanhã! <span class="emoji-small">🗓️✈️🎯</span></p>
+            <p><strong>Olá! Bem-vindo(a) à Aula 41!</strong> <span class="emoji-small">✨</span></p>
+            <p>Nesta aula, vamos consolidar seu conhecimento sobre os tempos futuros. Faremos uma revisão intensiva do <strong>Will (Future Simple), Be Going To, Future Continuous, Future Perfect Simple e Future Perfect Continuous</strong>. O objetivo é que você se sinta confiante para falar sobre previsões, planos, ações contínuas no futuro, ações concluídas antes de um ponto futuro e a duração de ações até um ponto no futuro. Prepare-se para dominar a arte de falar sobre o amanhã! <span class="emoji-small">🗓️✈️🎯</span></p>
+            <p style="margin-bottom: 0;"><strong>✏️ Livro Interativo Completo:</strong> Toque no balão <strong>✏️ Caneta / Formas</strong> para <strong>travar a tela</strong> (sem rolar no celular/tablet!) e usar caneta, marca-texto, <strong>retângulo, círculo, seta fina</strong> e carimbos prontos (<strong>❓, ✖️, ✔️</strong>). Todas as suas respostas das <strong>100 frases</strong> e suas observações são salvas automaticamente!</p>
         </div>
 
-        <h2>Esquema de Recapitulação dos Tempos Futuros</h2>
+        <!-- BARRA DE GERENCIAMENTO DAS OBSERVAÇÕES E CANETA -->
+        <div class="notes-toolbar">
+            <div class="notes-toolbar-status">
+                <span>📝</span>
+                <span id="notesSummary">Salvo automaticamente (0/4 observações · 0 marcações)</span>
+            </div>
+            <button class="toolbar-btn pen-cta" onclick="openPenDock('pen')">✏️ Caneta & Formas</button>
+            <button class="toolbar-btn" onclick="openPenDock('highlighter')">🖍️ Marca-texto</button>
+            <button class="toolbar-btn" onclick="exportNotesTxt()">💾 Exportar Notas (.txt)</button>
+            <button class="toolbar-btn danger" onclick="showClearConfirm()">🗑️ Limpar Tudo</button>
 
-        <section id="recap-table">
+            <div id="clearConfirmBox" class="inline-confirm">
+                <span><strong>Tem certeza?</strong> Isso apagará todas as suas observações escritas, respostas das 100 frases e marcações da Aula 41.</span>
+                <div style="display:flex; gap:8px;">
+                    <button class="confirm-yes" onclick="confirmClearAll()">Sim, apagar tudo</button>
+                    <button class="confirm-no" onclick="hideClearConfirm()">Cancelar</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="statusToast" class="toast-banner"></div>
+
+        <!-- ==================== SEÇÃO 1: RECAPITULAÇÃO DOS TEMPOS FUTUROS ==================== -->
+        <section id="sec-recap">
+            <h2>Esquema de Recapitulação dos Tempos Futuros <span class="emoji-small">🧭</span></h2>
             <div class="table-responsive-wrapper">
                 <table>
                     <thead>
@@ -214,7 +1068,7 @@
                             <th>Tempo Verbal</th>
                             <th>Uso Principal</th>
                             <th>Estrutura</th>
-                            <th>Exemplo Chave</th>
+                            <th>Exemplo Chave (Áudio)</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -239,240 +1093,1336 @@
                         <tr>
                             <td><strong>Future Perfect Simple</strong></td>
                             <td>Ação concluída ANTES de um ponto no futuro.</td>
-                            <td>Sujeito + will have + Particípio Passado</td>
+                            <td>Sujeito + will have + Particípio Passado (V3)</td>
                             <td>By next year, I <span class="example-word">will have graduated</span>. <button class="audio-btn-inline" onclick="playAudio('By next year, I will have graduated.')">🔊</button></td>
                         </tr>
                         <tr>
                             <td><strong>Future Perfect Continuous</strong></td>
                             <td>Enfatizar a DURAÇÃO de uma ação até um ponto no futuro.</td>
                             <td>Sujeito + will have been + verbo-ing</td>
-                            <td>By December, I <span class="example-word">will have been working</span> here for 5 years. <button class="audio-btn-inline" onclick="playAudio('By December, I will have been working here for 5 years.')">🔊</button></td>
+                            <td>By December, I <span class="example-word">will have been working</span> here for 5 years. <button class="audio-btn-inline" onclick="playAudio('By December, I will have been working here for five years.')">🔊</button></td>
                         </tr>
                     </tbody>
                 </table>
             </div>
-        </section>
 
-        <section id="intensive-practice-future">
-            <h2>41.1 Prática Intensiva: 100 Frases para Dominar o Futuro</h2>
-            <p>Agora, vamos praticar com exercícios que misturam esses cinco tempos verbais futuros. Preste atenção ao contexto para escolher o tempo verbal correto.</p>
-            <div class="secao-exercicios">
-                <h4>Exercício: Complete as Lacunas</h4>
-                <p>Instruções: Complete as 100 frases abaixo com a forma correta do verbo entre parênteses, usando o tempo verbal apropriado.</p>
-                <ol class="exercise-list">
-                    <li>I think it ____________ (rain) later, the sky is very dark.</li>
-                    <li>This time next week, we ____________ (relax) on the beach.</li>
-                    <li>By the end of this year, she ____________ (visit) ten countries.</li>
-                    <li>They have bought the tickets. They ____________ (travel) to Japan next month.</li>
-                    <li>Don't call me at 9 PM; I ____________ (watch) my favorite TV show.</li>
-                    <li>By the time you arrive, I ____________ (finish) cooking dinner.</li>
-                    <li>He ____________ (probably / call) you when he gets the news.</li>
-                    <li>Next year, I ____________ (study) English for five years.</li>
-                    <li>Look at that car! It ____________ (crash)!</li>
-                    <li>By 2030, scientists ____________ (find) a cure for that disease.</li>
-                    <li>This summer, they ____________ (work) at the company for a decade.</li>
-                    <li>"The phone is ringing." "Okay, I ____________ (get) it."</li>
-                    <li>We ____________ (have) a party next Saturday. Would you like to come?</li>
-                    <li>At 10 o'clock tomorrow morning, she ____________ (give) a presentation.</li>
-                    <li>By the time he is 30, he ____________ (travel) to over 20 countries.</li>
-                    <li>I'm sure she ____________ (pass) the exam; she has studied a lot.</li>
-                    <li>They ____________ (not / complete) the project by Friday.</li>
-                    <li>How long ____________ you ____________ (live) in this city by next May?</li>
-                    <li>This time next year, I ____________ (work) as an engineer.</li>
-                    <li>By the end of the course, you ____________ (learn) a lot.</li>
-                    <li>I can't meet you tomorrow. I ____________ (see) my doctor.</li>
-                    <li>She ____________ (save) enough money by the end of the year.</li>
-                    <li>When I see him tomorrow, I ____________ (tell) him the plan.</li>
-                    <li>They ____________ (build) that bridge for two years by the time it's finished.</li>
-                    <li>It's my birthday next week! I ____________ (be) 30 years old.</li>
-                    <li>He ____________ (not / fly) to London tomorrow; his flight was cancelled.</li>
-                    <li>At this time tomorrow, what ____________ you ____________ (do)?</li>
-                    <li>By next December, we ____________ (live) in our new house for a year.</li>
-                    <li>I'm very tired. I think I ____________ (go) to bed early tonight.</li>
-                    <li>They ____________ (probably / not / arrive) before 7 PM.</li>
-                    <li>In the future, cars ____________ (fly).</li>
-                    <li>We _______ (meet) at the cafe at 6 PM. Don't be late.</li>
-                    <li>By the time she finishes, she _______ (write) over 200 pages.</li>
-                    <li>At 8 PM tonight, the concert _______ (start).</li>
-                    <li>He _______ (not / play) tennis this afternoon; he has to work.</li>
-                    <li>By 10 PM, I _______ (watch) this movie for three hours.</li>
-                    <li>I hope I _______ (find) a good job after graduation.</li>
-                    <li>Look! That boy _______ (fall) off his bike.</li>
-                    <li>They _______ (get) married next June.</li>
-                    <li>When you arrive, I _______ (read) a book in the garden.</li>
-                    <li>I promise I _______ (not / tell) anyone your secret.</li>
-                    <li>By the end of the trip, we _______ (visit) five different cities.</li>
-                    <li>She _______ (learn) to drive for six months by the time she takes her test.</li>
-                    <li>It's cold in here. I _______ (close) the window.</li>
-                    <li>He _______ (be) a famous writer one day.</li>
-                    <li>This time next year, I _______ (not / work) here anymore.</li>
-                    <li>I _______ (call) you as soon as I arrive.</li>
-                    <li>By the time they get here, the food _______ (get) cold.</li>
-                    <li>They _______ (hike) for ten hours by the time they reach the summit.</li>
-                    <li>I think the president _______ (win) the election.</li>
-                    <li>She _______ (study) for her exam all night tonight.</li>
-                    <li>By 2040, they _______ (build) a colony on Mars.</li>
-                    <li>We _______ (have) a picnic on Saturday, weather permitting.</li>
-                    <li>Don't worry, I _______ (help) you with your luggage.</li>
-                    <li>By the time the course ends, I _______ (attend) every class.</li>
-                    <li>At 11 AM tomorrow, we _______ (take) our final exam.</li>
-                    <li>They _______ (finish) all their projects by the end of the month.</li>
-                    <li>She _______ (be) very successful in her career.</li>
-                    <li>He _______ (not / probably / come) to the party.</li>
-                    <li>This weekend, I _______ (relax) and doing nothing.</li>
-                    <li>In five years, I _______ (live) in this city for a decade.</li>
-                    <li>"What are your plans?" "I _______ (clean) my apartment."</li>
-                    <li>By 6 PM, she _______ (cook) for three hours.</li>
-                    <li>I'm sure you _______ (love) this new restaurant.</li>
-                    <li>The meeting _______ (take place) in Conference Room B.</li>
-                    <li>At this time next Friday, we _______ (celebrate) our anniversary.</li>
-                    <li>By the time he retires, he _______ (work) for 40 years.</li>
-                    <li>The package _______ (arrive) by Wednesday at the latest.</li>
-                    <li>I think I _______ (have) the salad for lunch.</li>
-                    <li>This tree _______ (grow) much taller in the next few years.</li>
-                    <li>By the end of the flight, I _______ (watch) three movies.</li>
-                    <li>Don't worry, the team _______ (not / lose) this game.</li>
-                    <li>He _______ (wait) for you when you get off the train.</li>
-                    <li>How long _______ they _______ (travel) by the end of their trip?</li>
-                    <li>She _______ (be) very happy when she sees her surprise.</li>
-                    <li>I _______ (start) a new diet on Monday.</li>
-                    <li>At midnight, we _______ (watch) the fireworks.</li>
-                    <li>By next month, he _______ (pay off) his car loan.</li>
-                    <li>This old computer _______ (not / work) much longer.</li>
-                    <li>In a few minutes, the sun _______ (set).</li>
-                    <li>I _______ (not / be) at home this evening.</li>
-                    <li>By the time she moves, she _______ (live) in that apartment for two years.</li>
-                    <li>He _______ (study) all day tomorrow for his big exam.</li>
-                    <li>I hope we _______ (find) a solution soon.</li>
-                    <li>This time next week, I _______ (not / worry) about exams anymore.</li>
-                    <li>By the end of the party, we _______ (eat) all the cake.</li>
-                    <li>She _______ (get) her results in a few days.</li>
-                    <li>Don't be late; the film _______ (start) at 8 PM sharp.</li>
-                    <li>I _______ (work) in the garden all afternoon, so I'll be tired.</li>
-                    <li>By the time he gets here, we _______ (wait) for him for over an hour.</li>
-                    <li>They _______ (probably / finish) the renovation by next month.</li>
-                    <li>I _______ (see) you at the meeting tomorrow.</li>
-                    <li>Look at those clouds! It _______ (rain) soon.</li>
-                    <li>By the time you read this, I _______ (arrive) in New York.</li>
-                    <li>At this time next year, she _______ (study) at a university in London.</li>
-                    <li>He _______ (be) a doctor for 20 years next month.</li>
-                    <li>We _______ (go) to the cinema tonight. Do you want to join us?</li>
-                    <li>I think she _______ (not / like) the gift.</li>
-                    <li>By the end of the week, I _______ (finish) this challenging book.</li>
-                    <li>Don't call her now; she _______ (sleep).</li>
-                </ol>
-                <details class="gabarito">
-                    <summary>Ver Respostas do Exercício</summary>
-                    <div class="gabarito-content">
-                        <p><strong>Respostas:</strong></p>
-                        <p>1. is going to rain; 2. will be relaxing; 3. will have visited; 4. are going to travel; 5. will be watching; 6. will have finished; 7. will probably call; 8. will have been studying; 9. is going to crash; 10. will have found; 11. will have been working; 12. will get; 13. are going to have / are having; 14. will be giving; 15. will have traveled; 16. will pass; 17. won't have completed; 18. will you have been living; 19. will be working; 20. will have learned; 21. am going to see / am seeing; 22. will have saved; 23. will tell; 24. will have been building; 25. will be; 26. isn't going to fly; 27. will you be doing; 28. will have been living; 29. will go; 30. probably won't arrive; 31. will fly; 32. are meeting; 33. will have written; 34. will be starting; 35. is not playing; 36. will have been watching; 37. will find; 38. is going to fall; 39. are getting; 40. will be reading; 41. won't tell; 42. will have visited; 43. will have been learning; 44. will close; 45. will be; 46. won't be working; 47. will call; 48. will have gotten; 49. will have been hiking; 50. will win; 51. will be studying; 52. will have built; 53. are going to have; 54. will help; 55. will have attended; 56. will be taking; 57. will have finished; 58. will be; 59. probably won't come; 60. am going to relax; 61. will have been living; 62. am going to clean; 63. will have been cooking; 64. will love; 65. will take place / is going to take place; 66. will be celebrating; 67. will have been working; 68. will have arrived; 69. will have; 70. is going to grow; 71. will have watched; 72. won't lose; 73. will be waiting; 74. will they have been traveling; 75. will be; 76. am going to start; 77. will be watching; 78. will have paid off; 79. isn't going to work; 80. is going to set; 81. won't be; 82. will have been living; 83. will be studying; 84. will find; 85. won't be worrying; 86. will have eaten; 87. will get / is going to get; 88. starts; 89. will be working; 90. will have been waiting; 91. will probably have finished; 92. will see; 93. is going to rain; 94. will have arrived; 95. will be studying; 96. will have been; 97. are going; 98. won't like; 99. will have finished; 100. will be sleeping.</p>
-                    </div>
-                </details>
+            <div class="obs-box empty-note" data-obs-wrapper="obs_41_1">
+                <div class="obs-header">
+                    <label class="obs-title" for="obs_41_1">📝 Minhas Observações – Recapitulação dos 5 Tempos Futuros</label>
+                    <span class="obs-save-badge" id="badge_obs_41_1">✓ Salvo no navegador</span>
+                </div>
+                <textarea id="obs_41_1" class="obs-textarea" data-section-name="Recapitulação dos Tempos Futuros" placeholder="Anote os sinais-chave de cada futuro (I think/I promise -> will; Look! -> going to; This time tomorrow -> will be + ing; By 2030/By the time -> will have + V3; By... for X years -> will have been + ing)..."></textarea>
+                <div class="obs-print-mirror" id="mirror_obs_41_1"></div>
             </div>
         </section>
 
-        <section id="tarefa-extra" class="extra-task">
-            <h3>Tarefa Extra ✍️</h3>
-            <h4>Translate and Interpret the Text</h4>
-            <p>Read the text below about the future plans of a tech company. Pay close attention to how the different future tenses are used to describe predictions, plans, and future milestones. Then, try to translate it into Portuguese.</p>
-            <p>
-                Our company has some exciting plans for the next five years. First, we <span class="example-word">are going to launch</span> our new flagship product, the "InnovateX," in the first quarter of next year. We believe it <span class="example-word">will revolutionize</span> the market. At this time next year, we <span class="example-word">will be presenting</span> it at the Global Tech Expo.
-                <br><br>
-                The development team is confident. By the time we launch, they <span class="example-word">will have worked</span> on the project for nearly two years. In fact, by the launch date, our lead engineer <span class="example-word">will have been designing</span> smart devices for over a decade. Her experience is invaluable.
-                <br><br>
-                Look at our current growth rate! We <span class="example-word">are going to expand</span> into the European market very soon. Our marketing team <span class="example-word">is flying</span> to Berlin next week to establish a new office. I'm sure they <span class="example-word">will do</span> a great job.
-                <br><br>
-                By 2028, we <span class="example-word">will have opened</span> offices on three different continents. It's an ambitious goal, but I think we can achieve it. I imagine that in 2030, our employees <span class="example-word">will be collaborating</span> seamlessly across different time zones. And by then, our first product, the one that started it all, <span class="example-word">will have been helping</span> customers for over fifteen years.
-                <br><br>
-                Of course, there will be challenges. "The market is very competitive." "I know, but I promise I <span class="example-word">will support</span> the team in every way I can." We have a solid plan, and if we stick to it, I believe we <span class="example-word">will succeed</span>.
-            </p>
-            <hr>
-            <h4>Quiz</h4>
-            <p>What will the team have been doing for nearly two years by the launch date of "InnovateX"?</p>
-            <ol class="quiz-options">
-                <li>They will have been opening new offices.</li>
-                <li>They will have been presenting at the Global Tech Expo.</li>
-                <li>They will have been working on the project.</li>
-                <li>They will have been flying to Berlin.</li>
-                <li>They will have been celebrating their success.</li>
-            </ol>
-            <details class="gabarito">
-                <summary>Ver Resposta do Quiz</summary>
-                <div class="gabarito-content">
-                    Resposta Correta: <strong>c) They will have been working on the project.</strong>
+        <!-- ==================== SEÇÃO 41.1: PRÁTICA INTENSIVA (TODAS AS 100 FRASES) ==================== -->
+        <section id="sec-41-1">
+            <h2>41.1 Prática Intensiva: 100 Frases para Dominar o Futuro <span class="emoji-small">🗓️✍️</span></h2>
+            <p>Agora, pratique com <strong>todas as 100 frases</strong> que misturam esses cinco tempos verbais futuros (além do Present Continuous/Simple com valor de futuro em agendamentos!). Digite a forma correta do verbo entre parênteses e clique em <strong>✓ Verificar</strong> (ou pressione <em>Enter</em>) — o áudio da frase completa é liberado logo após a correção!</p>
+
+            <div class="secao-exercicios">
+                <h4 style="margin-top:0;">Exercício Interativo: Complete as Lacunas (1 a 100)</h4>
+
+                <div class="search-box">
+                    <input type="text" id="drillSearch" class="search-input" placeholder="🔍 Filtrar nas 100 frases por número ou palavra (ex: #18, beach, Japan, Mars, 2030, cinema, fireworks)..." onkeyup="filterDrills()">
                 </div>
-            </details>
+
+                <div class="practice-bar">
+                    <button class="toolbar-btn" onclick="checkAllDrills()">✅ Corrigir Preenchidas</button>
+                    <button class="toolbar-btn" onclick="unlockAllDrillAudios()">🔓 Liberar todos os áudios</button>
+                    <button class="toolbar-btn" onclick="toggleOnlyPending()">🔎 Mostrar só pendentes</button>
+                    <span class="practice-score" id="drillScore">Preenchidas: 0/100 · Corretas: 0</span>
+                </div>
+
+                <div id="drillContainer" class="drill-list"></div>
+
+                <details class="gabarito" id="fullKeyDetails">
+                    <summary>📖 Ver Gabarito Completo das 100 Frases com Áudio 🔊</summary>
+                    <div class="gabarito-content">
+                        <p style="margin-bottom:8px;">Clique no botão <strong>🔊</strong> em qualquer item para ouvir a pronúncia da frase completa correta em inglês:</p>
+                        <div id="fullAnswerGrid" class="answer-grid"></div>
+                    </div>
+                </details>
+            </div>
+
+            <div class="obs-box empty-note" data-obs-wrapper="obs_41_2">
+                <div class="obs-header">
+                    <label class="obs-title" for="obs_41_2">📝 Minhas Observações – Seção 41.1 (Prática das 100 Frases)</label>
+                    <span class="obs-save-badge" id="badge_obs_41_2">✓ Salvo no navegador</span>
+                </div>
+                <textarea id="obs_41_2" class="obs-textarea" data-section-name="41.1 Prática Intensiva (100 Frases)" placeholder="Anote os números das frases que você achou mais desafiadoras (ex: diferença entre Future Perfect Simple e Future Perfect Continuous)..."></textarea>
+                <div class="obs-print-mirror" id="mirror_obs_41_2"></div>
+            </div>
         </section>
 
+        <!-- ==================== TAREFA EXTRA + QUIZ INTERATIVO ==================== -->
+        <section id="sec-41-2" class="extra-task">
+            <h3 style="margin-top:0; border-left-color: var(--purple); color: #6c3483;">41.2 Tarefa Extra: Leitura, Áudio e Quiz Interativo <span class="emoji-small">✍️🎧</span></h3>
+            <p>Leia e escute o texto abaixo sobre os planos futuros de uma empresa de tecnologia. Observe como os diferentes tempos futuros são combinados para descrever previsões, lançamentos e metas de longo prazo. Depois, tente traduzir o texto na sua caixa de observações!</p>
+
+            <div class="story-card">
+                <div class="story-header">
+                    <strong style="color: #6c3483;">🚀 Story: Future Plans for "InnovateX"</strong>
+                    <button id="storyAudioBtn" class="audio-btn-pill" onclick="toggleStoryAudio()">🔊 Ouvir Texto Completo</button>
+                </div>
+                <p>Our company has some exciting plans for the next five years. First, we <span class="example-word">are going to launch</span> our new flagship product, the "InnovateX," in the first quarter of next year. We believe it <span class="example-word">will revolutionize</span> the market. At this time next year, we <span class="example-word">will be presenting</span> it at the Global Tech Expo.</p>
+                <p>The development team is confident. By the time we launch, they <span class="example-word">will have worked</span> on the project for nearly two years. In fact, by the launch date, our lead engineer <span class="example-word">will have been designing</span> smart devices for over a decade. Her experience is invaluable.</p>
+                <p>Look at our current growth rate! We <span class="example-word">are going to expand</span> into the European market very soon. Our marketing team <span class="example-word">is flying</span> to Berlin next week to establish a new office. I'm sure they <span class="example-word">will do</span> a great job.</p>
+                <p>By 2028, we <span class="example-word">will have opened</span> offices on three different continents. It's an ambitious goal, but I think we can achieve it. I imagine that in 2030, our employees <span class="example-word">will be collaborating</span> seamlessly across different time zones. And by then, our first product, the one that started it all, <span class="example-word">will have been helping</span> customers for over fifteen years.</p>
+                <p style="margin-bottom:0;">Of course, there will be challenges. "The market is very competitive." "I know, but I promise I <span class="example-word">will support</span> the team in every way I can." We have a solid plan, and if we stick to it, I believe we <span class="example-word">will succeed</span>.</p>
+            </div>
+
+            <div class="quiz-container">
+                <div class="quiz-question">
+                    <p><strong>Quiz 1 (Compreensão do Texto):</strong> What will the team have been doing for nearly two years by the launch date of "InnovateX"?</p>
+                    <button class="quiz-btn" onclick="checkQuiz(this, false, 'q1', 'Incorreto! Abrir escritórios em três continentes é a meta até 2028.')">a) They will have been opening new offices.</button>
+                    <button class="quiz-btn" onclick="checkQuiz(this, false, 'q1', 'Incorreto! Apresentar o produto na Global Tech Expo acontecerá nesta mesma época no ano que vem.')">b) They will have been presenting at the Global Tech Expo.</button>
+                    <button class="quiz-btn" onclick="checkQuiz(this, true, 'q1', 'Perfeito! O segundo parágrafo afirma: &ldquo;By the time we launch, they will have worked on the project for nearly two years.&rdquo; (Eles terão trabalhado no projeto por quase dois anos).')">c) They will have been working on the project.</button>
+                    <button class="quiz-btn" onclick="checkQuiz(this, false, 'q1', 'Incorreto! A equipe de marketing voará para Berlim na próxima semana.')">d) They will have been flying to Berlin.</button>
+                    <button class="quiz-btn" onclick="checkQuiz(this, false, 'q1', 'Incorreto! O texto menciona que eles acreditam que terão sucesso, não que estarão celebrando por dois anos.')">e) They will have been celebrating their success.</button>
+                    <div id="feedback-q1" class="quiz-feedback"></div>
+                </div>
+
+                <div class="quiz-question">
+                    <p><strong>Quiz 2 (Uso dos Tempos Futuros):</strong> Qual estrutura usamos para uma <strong>previsão baseada em uma evidência visual imediata</strong> (ex: <em>"Look at those dark clouds!"</em>)?</p>
+                    <button class="quiz-btn" onclick="checkQuiz(this, false, 'q2', 'Incorreto! &ldquo;Will have rained&rdquo; (Future Perfect) indica que a chuva já terá terminado antes de um ponto futuro.')">a) Future Perfect (It will have rained).</button>
+                    <button class="quiz-btn" onclick="checkQuiz(this, true, 'q2', 'Exato! Quando temos uma evidência clara no presente (como nuvens muito escuras ou um carro fora de controle), usamos Be Going To: &ldquo;It is going to rain!&rdquo;')">b) Be Going To (It is going to rain).</button>
+                    <button class="quiz-btn" onclick="checkQuiz(this, false, 'q2', 'Incorreto! Future Perfect Continuous enfatiza a duração de uma ação até um momento futuro.')">c) Future Perfect Continuous (It will have been raining).</button>
+                    <div id="feedback-q2" class="quiz-feedback"></div>
+                </div>
+            </div>
+
+            <div class="obs-box empty-note" data-obs-wrapper="obs_41_3" style="margin-bottom:0;">
+                <div class="obs-header">
+                    <label class="obs-title" for="obs_41_3">📝 Minhas Observações – Tarefa Extra (Tradução do Texto e Anotações)</label>
+                    <span class="obs-save-badge" id="badge_obs_41_3">✓ Salvo no navegador</span>
+                </div>
+                <textarea id="obs_41_3" class="obs-textarea" data-section-name="Tarefa Extra (Tradução)" placeholder="Escreva aqui sua tradução do texto da empresa de tecnologia ou anote vocabulário útil (flagship product, first quarter, invaluable, seamlessly, stick to it)..."></textarea>
+                <div class="obs-print-mirror" id="mirror_obs_41_3"></div>
+            </div>
+        </section>
+
+        <!-- ==================== CONCLUSÃO ==================== -->
         <section id="conclusao">
-            <h3>Conclusão 🥳</h3>
-            <p>Parabéns por completar esta aula intensiva de prática dos tempos futuros! Dominar o Will, Be Going To, Future Continuous, Future Perfect e Future Perfect Continuous é essencial para falar sobre o futuro com precisão.</p>
-            <p>Lembre-se que a escolha do tempo verbal futuro muitas vezes depende do que você quer enfatizar. Continue praticando para usar essas estruturas com confiança!</p>
-            <p>Na Aula 42: "Desafio de Tempos Verbais Mistos (Contextual Fluency)", vamos misturar todos os tempos verbais que aprendemos (presente, passado e futuro) em exercícios desafiadores. Até lá!</p>
+            <h3>Conclusão da Aula 41 <span class="emoji-small">🥳</span></h3>
+            <div class="nota-dica">
+                <p><strong>Parabéns por completar esta aula intensiva de prática dos tempos futuros!</strong> Dominar o <strong>Will, Be Going To, Future Continuous, Future Perfect e Future Perfect Continuous</strong> é essencial para falar sobre previsões, planos e metas futuras com precisão.</p>
+                <p>Lembre-se de que a escolha do tempo verbal futuro muitas vezes depende do que você quer enfatizar (uma decisão na hora, um plano pronto, uma ação em progresso ou algo já concluído até uma data). Continue praticando para usar essas estruturas com confiança!</p>
+                <p style="margin-bottom:0;">Na <strong>Aula 42: "Desafio de Tempos Verbais Mistos (Contextual Fluency)"</strong>, vamos misturar todos os tempos verbais que aprendemos (presente, passado e futuro) em exercícios desafiadores. Até lá!</p>
+            </div>
+
+            <div class="obs-box empty-note" data-obs-wrapper="obs_final">
+                <div class="obs-header">
+                    <label class="obs-title" for="obs_final">📝 Observações Gerais e Resumo Pessoal da Aula 41</label>
+                    <span class="obs-save-badge" id="badge_obs_final">✓ Salvo no navegador</span>
+                </div>
+                <textarea id="obs_final" class="obs-textarea" data-section-name="Resumo Geral da Aula 41" placeholder="Espaço livre para seu resumo final da Aula 41, sua pontuação nas 100 frases ou metas de revisão..."></textarea>
+                <div class="obs-print-mirror" id="mirror_obs_final"></div>
+            </div>
         </section>
 
-        <!-- Botão Navegação Rodapé -->
-        <a href="https://espaco-liberdade.github.io/inglesipa/" class="nav-btn">⬅ Voltar ao Menu</a>
+        <!-- BOTÕES INFERIORES: MENU PRINCIPAL + PDF -->
+        <div class="top-actions" style="margin-top: 26px;">
+            <button class="nav-btn" onclick="location.href='https://espaco-liberdade.github.io/inglesipa/'">← Voltar ao Menu Principal</button>
+            <button class="pdf-btn" onclick="printWithNotes()">📄 Salvar como PDF (A4) com Marcações</button>
+        </div>
     </div>
 
-    <!-- SCRIPT DE ÁUDIO OTIMIZADO -->
     <script>
-        let voices = [];
-        
-        function loadVoices() {
-            voices = window.speechSynthesis.getVoices();
+        // =========================================================================
+        // 1. BASE INTEGRAL DAS 100 FRASES DA AULA 41 (ZERO SUPRESSÃO!)
+        // =========================================================================
+        const drills = [
+            { tpl: "I think it {{0}} (rain) later, the sky is very dark.", answers: [["is going to rain", "'s going to rain", "will rain", "'ll rain"]], displayAns: "is going to rain", full: "I think it is going to rain later, the sky is very dark." },
+            { tpl: "This time next week, we {{0}} (relax) on the beach.", answers: [["will be relaxing", "'ll be relaxing"]], displayAns: "will be relaxing", full: "This time next week, we will be relaxing on the beach." },
+            { tpl: "By the end of this year, she {{0}} (visit) ten countries.", answers: [["will have visited", "'ll have visited"]], displayAns: "will have visited", full: "By the end of this year, she will have visited ten countries." },
+            { tpl: "They have bought the tickets. They {{0}} (travel) to Japan next month.", answers: [["are going to travel", "'re going to travel", "are traveling", "'re traveling", "are travelling"]], displayAns: "are going to travel", full: "They have bought the tickets. They are going to travel to Japan next month." },
+            { tpl: "Don't call me at 9 PM; I {{0}} (watch) my favorite TV show.", answers: [["will be watching", "'ll be watching"]], displayAns: "will be watching", full: "Don't call me at 9 PM; I will be watching my favorite TV show." },
+            { tpl: "By the time you arrive, I {{0}} (finish) cooking dinner.", answers: [["will have finished", "'ll have finished"]], displayAns: "will have finished", full: "By the time you arrive, I will have finished cooking dinner." },
+            { tpl: "He {{0}} (probably / call) you when he gets the news.", answers: [["will probably call", "'ll probably call"]], displayAns: "will probably call", full: "He will probably call you when he gets the news." },
+            { tpl: "Next year, I {{0}} (study) English for five years.", answers: [["will have been studying", "'ll have been studying", "will have studied", "'ll have studied"]], displayAns: "will have been studying", full: "Next year, I will have been studying English for five years." },
+            { tpl: "Look at that car! It {{0}} (crash)!", answers: [["is going to crash", "'s going to crash"]], displayAns: "is going to crash", full: "Look at that car! It is going to crash!" },
+            { tpl: "By 2030, scientists {{0}} (find) a cure for that disease.", answers: [["will have found", "'ll have found"]], displayAns: "will have found", full: "By 2030, scientists will have found a cure for that disease." },
+            { tpl: "This summer, they {{0}} (work) at the company for a decade.", answers: [["will have been working", "'ll have been working", "will have worked", "'ll have worked"]], displayAns: "will have been working", full: "This summer, they will have been working at the company for a decade." },
+            { tpl: "\"The phone is ringing.\" \"Okay, I {{0}} (get) it.\"", answers: [["will get", "'ll get"]], displayAns: "will get", full: "The phone is ringing. Okay, I will get it." },
+            { tpl: "We {{0}} (have) a party next Saturday. Would you like to come?", answers: [["are going to have", "'re going to have", "are having", "'re having"]], displayAns: "are going to have / are having", full: "We are going to have a party next Saturday. Would you like to come?" },
+            { tpl: "At 10 o'clock tomorrow morning, she {{0}} (give) a presentation.", answers: [["will be giving", "'ll be giving"]], displayAns: "will be giving", full: "At 10 o'clock tomorrow morning, she will be giving a presentation." },
+            { tpl: "By the time he is 30, he {{0}} (travel) to over 20 countries.", answers: [["will have traveled", "'ll have traveled", "will have travelled", "'ll have travelled"]], displayAns: "will have traveled", full: "By the time he is 30, he will have traveled to over 20 countries." },
+            { tpl: "I'm sure she {{0}} (pass) the exam; she has studied a lot.", answers: [["will pass", "'ll pass"]], displayAns: "will pass", full: "I'm sure she will pass the exam; she has studied a lot." },
+            { tpl: "They {{0}} (not / complete) the project by Friday.", answers: [["won't have completed", "will not have completed"]], displayAns: "won't have completed", full: "They won't have completed the project by Friday." },
+            { tpl: "How long {{0}} you {{1}} (live) in this city by next May?", answers: [["will"], ["have been living", "have lived"]], displayAns: "will ... have been living", full: "How long will you have been living in this city by next May?" },
+            { tpl: "This time next year, I {{0}} (work) as an engineer.", answers: [["will be working", "'ll be working"]], displayAns: "will be working", full: "This time next year, I will be working as an engineer." },
+            { tpl: "By the end of the course, you {{0}} (learn) a lot.", answers: [["will have learned", "'ll have learned", "will have learnt", "'ll have learnt"]], displayAns: "will have learned", full: "By the end of the course, you will have learned a lot." },
+            { tpl: "I can't meet you tomorrow. I {{0}} (see) my doctor.", answers: [["am going to see", "'m going to see", "am seeing", "'m seeing"]], displayAns: "am going to see / am seeing", full: "I can't meet you tomorrow. I am seeing my doctor." },
+            { tpl: "She {{0}} (save) enough money by the end of the year.", answers: [["will have saved", "'ll have saved"]], displayAns: "will have saved", full: "She will have saved enough money by the end of the year." },
+            { tpl: "When I see him tomorrow, I {{0}} (tell) him the plan.", answers: [["will tell", "'ll tell"]], displayAns: "will tell", full: "When I see him tomorrow, I will tell him the plan." },
+            { tpl: "They {{0}} (build) that bridge for two years by the time it's finished.", answers: [["will have been building", "'ll have been building"]], displayAns: "will have been building", full: "They will have been building that bridge for two years by the time it's finished." },
+            { tpl: "It's my birthday next week! I {{0}} (be) 30 years old.", answers: [["will be", "'ll be", "am going to be", "'m going to be"]], displayAns: "will be", full: "It's my birthday next week! I will be 30 years old." },
+            { tpl: "He {{0}} (not / fly) to London tomorrow; his flight was cancelled.", answers: [["isn't going to fly", "is not going to fly", "isn't flying", "is not flying", "won't fly", "will not fly"]], displayAns: "isn't going to fly", full: "He isn't going to fly to London tomorrow; his flight was cancelled." },
+            { tpl: "At this time tomorrow, what {{0}} you {{1}} (do)?", answers: [["will"], ["be doing"]], displayAns: "will ... be doing", full: "At this time tomorrow, what will you be doing?" },
+            { tpl: "By next December, we {{0}} (live) in our new house for a year.", answers: [["will have been living", "'ll have been living", "will have lived", "'ll have lived"]], displayAns: "will have been living", full: "By next December, we will have been living in our new house for a year." },
+            { tpl: "I'm very tired. I think I {{0}} (go) to bed early tonight.", answers: [["will go", "'ll go"]], displayAns: "will go", full: "I'm very tired. I think I will go to bed early tonight." },
+            { tpl: "They {{0}} (probably / not / arrive) before 7 PM.", answers: [["probably won't arrive", "will probably not arrive", "probably will not arrive"]], displayAns: "probably won't arrive", full: "They probably won't arrive before 7 PM." },
+            { tpl: "In the future, cars {{0}} (fly).", answers: [["will fly", "'ll fly"]], displayAns: "will fly", full: "In the future, cars will fly." },
+            { tpl: "We {{0}} (meet) at the cafe at 6 PM. Don't be late.", answers: [["are meeting", "'re meeting", "are going to meet", "'re going to meet"]], displayAns: "are meeting", full: "We are meeting at the cafe at 6 PM. Don't be late." },
+            { tpl: "By the time she finishes, she {{0}} (write) over 200 pages.", answers: [["will have written", "'ll have written"]], displayAns: "will have written", full: "By the time she finishes, she will have written over 200 pages." },
+            { tpl: "At 8 PM tonight, the concert {{0}} (start).", answers: [["will be starting", "'ll be starting", "starts", "will start"]], displayAns: "will be starting", full: "At 8 PM tonight, the concert will be starting." },
+            { tpl: "He {{0}} (not / play) tennis this afternoon; he has to work.", answers: [["is not playing", "isn't playing", "isn't going to play", "is not going to play"]], displayAns: "is not playing", full: "He is not playing tennis this afternoon; he has to work." },
+            { tpl: "By 10 PM, I {{0}} (watch) this movie for three hours.", answers: [["will have been watching", "'ll have been watching"]], displayAns: "will have been watching", full: "By 10 PM, I will have been watching this movie for three hours." },
+            { tpl: "I hope I {{0}} (find) a good job after graduation.", answers: [["will find", "'ll find"]], displayAns: "will find", full: "I hope I will find a good job after graduation." },
+            { tpl: "Look! That boy {{0}} (fall) off his bike.", answers: [["is going to fall", "'s going to fall"]], displayAns: "is going to fall", full: "Look! That boy is going to fall off his bike." },
+            { tpl: "They {{0}} (get) married next June.", answers: [["are getting", "'re getting", "are going to get", "'re going to get"]], displayAns: "are getting", full: "They are getting married next June." },
+            { tpl: "When you arrive, I {{0}} (read) a book in the garden.", answers: [["will be reading", "'ll be reading"]], displayAns: "will be reading", full: "When you arrive, I will be reading a book in the garden." },
+            { tpl: "I promise I {{0}} (not / tell) anyone your secret.", answers: [["won't tell", "will not tell"]], displayAns: "won't tell", full: "I promise I won't tell anyone your secret." },
+            { tpl: "By the end of the trip, we {{0}} (visit) five different cities.", answers: [["will have visited", "'ll have visited"]], displayAns: "will have visited", full: "By the end of the trip, we will have visited five different cities." },
+            { tpl: "She {{0}} (learn) to drive for six months by the time she takes her test.", answers: [["will have been learning", "'ll have been learning"]], displayAns: "will have been learning", full: "She will have been learning to drive for six months by the time she takes her test." },
+            { tpl: "It's cold in here. I {{0}} (close) the window.", answers: [["will close", "'ll close"]], displayAns: "will close", full: "It's cold in here. I will close the window." },
+            { tpl: "He {{0}} (be) a famous writer one day.", answers: [["will be", "'ll be"]], displayAns: "will be", full: "He will be a famous writer one day." },
+            { tpl: "This time next year, I {{0}} (not / work) here anymore.", answers: [["won't be working", "will not be working"]], displayAns: "won't be working", full: "This time next year, I won't be working here anymore." },
+            { tpl: "I {{0}} (call) you as soon as I arrive.", answers: [["will call", "'ll call"]], displayAns: "will call", full: "I will call you as soon as I arrive." },
+            { tpl: "By the time they get here, the food {{0}} (get) cold.", answers: [["will have gotten", "'ll have gotten", "will have got", "'ll have got"]], displayAns: "will have gotten", full: "By the time they get here, the food will have gotten cold." },
+            { tpl: "They {{0}} (hike) for ten hours by the time they reach the summit.", answers: [["will have been hiking", "'ll have been hiking"]], displayAns: "will have been hiking", full: "They will have been hiking for ten hours by the time they reach the summit." },
+            { tpl: "I think the president {{0}} (win) the election.", answers: [["will win", "'ll win"]], displayAns: "will win", full: "I think the president will win the election." },
+            { tpl: "She {{0}} (study) for her exam all night tonight.", answers: [["will be studying", "'ll be studying"]], displayAns: "will be studying", full: "She will be studying for her exam all night tonight." },
+            { tpl: "By 2040, they {{0}} (build) a colony on Mars.", answers: [["will have built", "'ll have built"]], displayAns: "will have built", full: "By 2040, they will have built a colony on Mars." },
+            { tpl: "We {{0}} (have) a picnic on Saturday, weather permitting.", answers: [["are going to have", "'re going to have", "are having", "'re having"]], displayAns: "are going to have", full: "We are going to have a picnic on Saturday, weather permitting." },
+            { tpl: "Don't worry, I {{0}} (help) you with your luggage.", answers: [["will help", "'ll help"]], displayAns: "will help", full: "Don't worry, I will help you with your luggage." },
+            { tpl: "By the time the course ends, I {{0}} (attend) every class.", answers: [["will have attended", "'ll have attended"]], displayAns: "will have attended", full: "By the time the course ends, I will have attended every class." },
+            { tpl: "At 11 AM tomorrow, we {{0}} (take) our final exam.", answers: [["will be taking", "'ll be taking"]], displayAns: "will be taking", full: "At 11 AM tomorrow, we will be taking our final exam." },
+            { tpl: "They {{0}} (finish) all their projects by the end of the month.", answers: [["will have finished", "'ll have finished"]], displayAns: "will have finished", full: "They will have finished all their projects by the end of the month." },
+            { tpl: "She {{0}} (be) very successful in her career.", answers: [["will be", "'ll be", "is going to be", "'s going to be"]], displayAns: "will be", full: "She will be very successful in her career." },
+            { tpl: "He {{0}} (not / probably / come) to the party.", answers: [["probably won't come", "will probably not come", "probably will not come"]], displayAns: "probably won't come", full: "He probably won't come to the party." },
+            { tpl: "This weekend, I {{0}} (relax) and doing nothing.", answers: [["am going to relax", "'m going to relax", "am relaxing", "'m relaxing", "will be relaxing", "'ll be relaxing"]], displayAns: "am going to relax", full: "This weekend, I am going to relax and do nothing." },
+            { tpl: "In five years, I {{0}} (live) in this city for a decade.", answers: [["will have been living", "'ll have been living", "will have lived", "'ll have lived"]], displayAns: "will have been living", full: "In five years, I will have been living in this city for a decade." },
+            { tpl: "\"What are your plans?\" \"I {{0}} (clean) my apartment.\"", answers: [["am going to clean", "'m going to clean"]], displayAns: "am going to clean", full: "What are your plans? I am going to clean my apartment." },
+            { tpl: "By 6 PM, she {{0}} (cook) for three hours.", answers: [["will have been cooking", "'ll have been cooking"]], displayAns: "will have been cooking", full: "By 6 PM, she will have been cooking for three hours." },
+            { tpl: "I'm sure you {{0}} (love) this new restaurant.", answers: [["will love", "'ll love"]], displayAns: "will love", full: "I'm sure you will love this new restaurant." },
+            { tpl: "The meeting {{0}} (take place) in Conference Room B.", answers: [["will take place", "is going to take place", "takes place"]], displayAns: "will take place / is going to take place", full: "The meeting will take place in Conference Room B." },
+            { tpl: "At this time next Friday, we {{0}} (celebrate) our anniversary.", answers: [["will be celebrating", "'ll be celebrating"]], displayAns: "will be celebrating", full: "At this time next Friday, we will be celebrating our anniversary." },
+            { tpl: "By the time he retires, he {{0}} (work) for 40 years.", answers: [["will have been working", "'ll have been working", "will have worked", "'ll have worked"]], displayAns: "will have been working", full: "By the time he retires, he will have been working for 40 years." },
+            { tpl: "The package {{0}} (arrive) by Wednesday at the latest.", answers: [["will have arrived", "'ll have arrived", "will arrive"]], displayAns: "will have arrived", full: "The package will have arrived by Wednesday at the latest." },
+            { tpl: "I think I {{0}} (have) the salad for lunch.", answers: [["will have", "'ll have"]], displayAns: "will have", full: "I think I will have the salad for lunch." },
+            { tpl: "This tree {{0}} (grow) much taller in the next few years.", answers: [["is going to grow", "'s going to grow", "will grow"]], displayAns: "is going to grow", full: "This tree is going to grow much taller in the next few years." },
+            { tpl: "By the end of the flight, I {{0}} (watch) three movies.", answers: [["will have watched", "'ll have watched"]], displayAns: "will have watched", full: "By the end of the flight, I will have watched three movies." },
+            { tpl: "Don't worry, the team {{0}} (not / lose) this game.", answers: [["won't lose", "will not lose"]], displayAns: "won't lose", full: "Don't worry, the team won't lose this game." },
+            { tpl: "He {{0}} (wait) for you when you get off the train.", answers: [["will be waiting", "'ll be waiting"]], displayAns: "will be waiting", full: "He will be waiting for you when you get off the train." },
+            { tpl: "How long {{0}} they {{1}} (travel) by the end of their trip?", answers: [["will"], ["have been traveling", "have been travelling"]], displayAns: "will ... have been traveling", full: "How long will they have been traveling by the end of their trip?" },
+            { tpl: "She {{0}} (be) very happy when she sees her surprise.", answers: [["will be", "'ll be", "is going to be", "'s going to be"]], displayAns: "will be", full: "She will be very happy when she sees her surprise." },
+            { tpl: "I {{0}} (start) a new diet on Monday.", answers: [["am going to start", "'m going to start", "am starting", "'m starting"]], displayAns: "am going to start", full: "I am going to start a new diet on Monday." },
+            { tpl: "At midnight, we {{0}} (watch) the fireworks.", answers: [["will be watching", "'ll be watching"]], displayAns: "will be watching", full: "At midnight, we will be watching the fireworks." },
+            { tpl: "By next month, he {{0}} (pay off) his car loan.", answers: [["will have paid off", "'ll have paid off"]], displayAns: "will have paid off", full: "By next month, he will have paid off his car loan." },
+            { tpl: "This old computer {{0}} (not / work) much longer.", answers: [["isn't going to work", "is not going to work", "won't work", "will not work"]], displayAns: "isn't going to work", full: "This old computer isn't going to work much longer." },
+            { tpl: "In a few minutes, the sun {{0}} (set).", answers: [["is going to set", "'s going to set", "will set", "will be setting"]], displayAns: "is going to set", full: "In a few minutes, the sun is going to set." },
+            { tpl: "I {{0}} (not / be) at home this evening.", answers: [["won't be", "will not be"]], displayAns: "won't be", full: "I won't be at home this evening." },
+            { tpl: "By the time she moves, she {{0}} (live) in that apartment for two years.", answers: [["will have been living", "'ll have been living", "will have lived", "'ll have lived"]], displayAns: "will have been living", full: "By the time she moves, she will have been living in that apartment for two years." },
+            { tpl: "He {{0}} (study) all day tomorrow for his big exam.", answers: [["will be studying", "'ll be studying"]], displayAns: "will be studying", full: "He will be studying all day tomorrow for his big exam." },
+            { tpl: "I hope we {{0}} (find) a solution soon.", answers: [["will find", "'ll find"]], displayAns: "will find", full: "I hope we will find a solution soon." },
+            { tpl: "This time next week, I {{0}} (not / worry) about exams anymore.", answers: [["won't be worrying", "will not be worrying"]], displayAns: "won't be worrying", full: "This time next week, I won't be worrying about exams anymore." },
+            { tpl: "By the end of the party, we {{0}} (eat) all the cake.", answers: [["will have eaten", "'ll have eaten"]], displayAns: "will have eaten", full: "By the end of the party, we will have eaten all the cake." },
+            { tpl: "She {{0}} (get) her results in a few days.", answers: [["will get", "'ll get", "is going to get", "'s going to get"]], displayAns: "will get / is going to get", full: "She will get her results in a few days." },
+            { tpl: "Don't be late; the film {{0}} (start) at 8 PM sharp.", answers: [["starts", "will start"]], displayAns: "starts", full: "Don't be late; the film starts at 8 PM sharp." },
+            { tpl: "I {{0}} (work) in the garden all afternoon, so I'll be tired.", answers: [["will be working", "'ll be working"]], displayAns: "will be working", full: "I will be working in the garden all afternoon, so I'll be tired." },
+            { tpl: "By the time he gets here, we {{0}} (wait) for him for over an hour.", answers: [["will have been waiting", "'ll have been waiting"]], displayAns: "will have been waiting", full: "By the time he gets here, we will have been waiting for him for over an hour." },
+            { tpl: "They {{0}} (probably / finish) the renovation by next month.", answers: [["will probably have finished", "'ll probably have finished", "will probably finish"]], displayAns: "will probably have finished", full: "They will probably have finished the renovation by next month." },
+            { tpl: "I {{0}} (see) you at the meeting tomorrow.", answers: [["will see", "'ll see"]], displayAns: "will see", full: "I will see you at the meeting tomorrow." },
+            { tpl: "Look at those clouds! It {{0}} (rain) soon.", answers: [["is going to rain", "'s going to rain"]], displayAns: "is going to rain", full: "Look at those clouds! It is going to rain soon." },
+            { tpl: "By the time you read this, I {{0}} (arrive) in New York.", answers: [["will have arrived", "'ll have arrived"]], displayAns: "will have arrived", full: "By the time you read this, I will have arrived in New York." },
+            { tpl: "At this time next year, she {{0}} (study) at a university in London.", answers: [["will be studying", "'ll be studying"]], displayAns: "will be studying", full: "At this time next year, she will be studying at a university in London." },
+            { tpl: "He {{0}} (be) a doctor for 20 years next month.", answers: [["will have been", "'ll have been"]], displayAns: "will have been", full: "He will have been a doctor for 20 years next month." },
+            { tpl: "We {{0}} (go) to the cinema tonight. Do you want to join us?", answers: [["are going", "'re going", "are going to go", "'re going to go"]], displayAns: "are going", full: "We are going to the cinema tonight. Do you want to join us?" },
+            { tpl: "I think she {{0}} (not / like) the gift.", answers: [["won't like", "will not like"]], displayAns: "won't like", full: "I think she won't like the gift." },
+            { tpl: "By the end of the week, I {{0}} (finish) this challenging book.", answers: [["will have finished", "'ll have finished"]], displayAns: "will have finished", full: "By the end of the week, I will have finished this challenging book." },
+            { tpl: "Don't call her now; she {{0}} (sleep).", answers: [["will be sleeping", "'ll be sleeping", "is sleeping", "'s sleeping"]], displayAns: "will be sleeping", full: "Don't call her now; she will be sleeping." }
+        ];
+
+        const fullStoryText = `Our company has some exciting plans for the next five years. First, we are going to launch our new flagship product, the InnovateX, in the first quarter of next year. We believe it will revolutionize the market. At this time next year, we will be presenting it at the Global Tech Expo. The development team is confident. By the time we launch, they will have worked on the project for nearly two years. In fact, by the launch date, our lead engineer will have been designing smart devices for over a decade. Her experience is invaluable. Look at our current growth rate! We are going to expand into the European market very soon. Our marketing team is flying to Berlin next week to establish a new office. I'm sure they will do a great job. By 2028, we will have opened offices on three different continents. It's an ambitious goal, but I think we can achieve it. I imagine that in 2030, our employees will be collaborating seamlessly across different time zones. And by then, our first product, the one that started it all, will have been helping customers for over fifteen years. Of course, there will be challenges. The market is very competitive. I know, but I promise I will support the team in every way I can. We have a solid plan, and if we stick to it, I believe we will succeed.`;
+
+        const STORAGE_PREFIX = 'inglesipa_aula41_';
+        let allDrillAudiosUnlocked = false;
+        let showOnlyPending = false;
+        const checkedDrills = {}; // idx -> boolean (true se acertou)
+
+        // =========================================================================
+        // 2. RENDERIZAÇÃO DAS 100 FRASES INTERATIVAS + GABARITO COM ÁUDIO
+        // =========================================================================
+        function normalizeAns(s) {
+            return String(s || '').trim().toLowerCase().replace(/[’‘`]/g, "'").replace(/\s+/g, ' ');
         }
 
-        loadVoices();
+        function renderDrills() {
+            const container = document.getElementById('drillContainer');
+            const answerGrid = document.getElementById('fullAnswerGrid');
 
-        if (window.speechSynthesis.onvoiceschanged !== undefined) {
+            container.innerHTML = drills.map((d, idx) => {
+                let htmlSentence = d.tpl.replace(/\(([^)]+)\)/g, '<span class="verb-hint">($1)</span>');
+                d.answers.forEach((_, bIdx) => {
+                    const inpId = `d41_${idx}_${bIdx}`;
+                    htmlSentence = htmlSentence.replace(`{{${bIdx}}}`, `<input type="text" id="${inpId}" class="drill-input" data-drill="${idx}" data-blank="${bIdx}" placeholder="..." autocomplete="off" spellcheck="false">`);
+                });
+
+                const searchData = `#${idx + 1} ${d.full} ${d.displayAns}`.toLowerCase().replace(/"/g, '&quot;');
+                return `
+                <div class="drill-item" id="drillItem_${idx}" data-search="${searchData}">
+                    <div class="drill-top">
+                        <div class="drill-sentence">
+                            <span class="num-badge">#${idx + 1}</span>
+                            ${htmlSentence}
+                        </div>
+                        <div class="drill-actions">
+                            <button class="mini-check-btn" onclick="checkSingleDrill(${idx})" title="Corrigir e revelar a resposta da frase #${idx + 1}">✓ Verificar</button>
+                            <button class="mini-audio-btn locked" id="daudio_${idx}" onclick="playDrillAudio(${idx})" disabled title="O áudio da frase completa é liberado ao verificar">🔒 Áudio</button>
+                        </div>
+                    </div>
+                    <div class="drill-feedback" id="dfb_${idx}"></div>
+                </div>`;
+            }).join('');
+
+            answerGrid.innerHTML = drills.map((d, idx) => `
+                <div class="answer-card">
+                    <div class="answer-card-text">
+                        <strong>${idx + 1}.</strong> <span style="color:#1d4ed8; font-weight:700;">${d.displayAns}</span>
+                        <div style="font-size:0.79rem; color:#475569; font-style:italic; margin-top:2px;">${d.full}</div>
+                    </div>
+                    <button class="audio-btn-inline" onclick="playDrillAudio(${idx})" title="Ouvir frase #${idx + 1}">🔊</button>
+                </div>
+            `).join('');
+        }
+
+        function unlockDrillAudio(idx) {
+            const btn = document.getElementById(`daudio_${idx}`);
+            if (btn) {
+                btn.disabled = false;
+                btn.classList.remove('locked');
+                btn.textContent = '🔊 Ouvir';
+            }
+        }
+
+        function unlockAllDrillAudios() {
+            allDrillAudiosUnlocked = true;
+            drills.forEach((_, idx) => unlockDrillAudio(idx));
+            showToast('🔓 Áudios liberados para todas as 100 frases!');
+        }
+
+        function checkSingleDrill(idx, silent = false) {
+            const d = drills[idx];
+            const itemEl = document.getElementById(`drillItem_${idx}`);
+            const fbEl = document.getElementById(`dfb_${idx}`);
+
+            let allCorrect = true;
+            let anyFilled = false;
+
+            d.answers.forEach((acceptedList, bIdx) => {
+                const inp = document.getElementById(`d41_${idx}_${bIdx}`);
+                const val = normalizeAns(inp.value);
+                if (val.length > 0) anyFilled = true;
+
+                const isMatch = acceptedList.some(a => normalizeAns(a) === val);
+                inp.classList.remove('correct-inp', 'wrong-inp');
+                if (isMatch) {
+                    inp.classList.add('correct-inp');
+                } else {
+                    allCorrect = false;
+                    inp.classList.add('wrong-inp');
+                }
+            });
+
+            if (silent && !anyFilled) {
+                d.answers.forEach((_, bIdx) => {
+                    document.getElementById(`d41_${idx}_${bIdx}`).classList.remove('correct-inp', 'wrong-inp');
+                });
+                return;
+            }
+
+            itemEl.classList.remove('is-correct', 'is-wrong');
+            checkedDrills[idx] = allCorrect;
+            unlockDrillAudio(idx);
+
+            if (allCorrect) {
+                itemEl.classList.add('is-correct');
+                fbEl.innerHTML = `✅ <strong>Correto!</strong> Frase completa: <em>"${d.full}"</em>`;
+                fbEl.style.borderLeftColor = '#16a34a';
+                fbEl.style.color = '#14532d';
+            } else {
+                itemEl.classList.add('is-wrong');
+                fbEl.innerHTML = `❌ <strong>Resposta esperada:</strong> <strong style="color:#1d4ed8;">${d.displayAns}</strong> — <em>"${d.full}"</em>`;
+                fbEl.style.borderLeftColor = '#dc2626';
+                fbEl.style.color = '#7f1d1d';
+            }
+            fbEl.classList.add('show');
+
+            if (!silent) {
+                updateDrillScore();
+                syncSvgSize();
+            }
+        }
+
+        function checkAllDrills() {
+            let checkedCount = 0;
+            drills.forEach((d, idx) => {
+                const anyFilled = d.answers.some((_, bIdx) => {
+                    const el = document.getElementById(`d41_${idx}_${bIdx}`);
+                    return el && el.value.trim().length > 0;
+                });
+                if (anyFilled) {
+                    checkSingleDrill(idx, true);
+                    checkedCount++;
+                }
+            });
+            updateDrillScore();
+            syncSvgSize();
+            if (checkedCount === 0) {
+                showToast('Digite pelo menos uma resposta nas lacunas para corrigir!');
+            } else {
+                showToast(`✅ ${checkedCount} frases preenchidas foram corrigidas e seus áudios foram liberados!`);
+            }
+        }
+
+        function updateDrillScore() {
+            let filled = 0;
+            let hits = 0;
+            drills.forEach((d, idx) => {
+                const hasVal = d.answers.some((_, bIdx) => {
+                    const el = document.getElementById(`d41_${idx}_${bIdx}`);
+                    return el && el.value.trim().length > 0;
+                });
+                if (hasVal) filled++;
+                if (checkedDrills[idx] === true) hits++;
+            });
+            const scoreEl = document.getElementById('drillScore');
+            if (scoreEl) {
+                scoreEl.textContent = `Preenchidas: ${filled}/${drills.length} · Corretas: ${hits}`;
+            }
+        }
+
+        function filterDrills() {
+            const q = document.getElementById('drillSearch').value.toLowerCase();
+            drills.forEach((_, idx) => {
+                const item = document.getElementById(`drillItem_${idx}`);
+                const matchesSearch = item.getAttribute('data-search').includes(q);
+                const matchesPending = !showOnlyPending || checkedDrills[idx] !== true;
+                item.style.display = (matchesSearch && matchesPending) ? '' : 'none';
+            });
+            syncSvgSize();
+        }
+
+        function toggleOnlyPending() {
+            showOnlyPending = !showOnlyPending;
+            filterDrills();
+            showToast(showOnlyPending ? '🔎 Exibindo apenas frases ainda não acertadas.' : '📋 Exibindo todas as 100 frases.');
+        }
+
+        // =========================================================================
+        // 3. SISTEMA AVANÇADO DE DESENHO, FORMAS, CARIMBOS E TRAVA REAL DE TELA
+        // =========================================================================
+        const DRAWINGS_KEY = 'drawings_v2';
+        const svgNS = 'http://www.w3.org/2000/svg';
+        const drawLayer = document.getElementById('drawLayer');
+        const lessonBook = document.getElementById('lessonBook');
+
+        let penDockOpen = false;
+        let currentTool = 'pen'; // pen | highlighter | rect | ellipse | arrow | stamp-question | stamp-x | stamp-check | eraser
+        let currentColor = '#e11d48';
+        let currentPenSize = 4;
+        let strokesHidden = false;
+        let strokes = [];
+        let isDrawing = false;
+        let isErasing = false;
+        let activeStroke = null;
+        let activeEl = null;
+
+        // BLOQUEIO TOTAL DE ROLAGEM NO CELULAR / TABLET / DESKTOP QUANDO A CANETA ESTIVER ATIVA
+        function preventTouchScroll(e) {
+            if (!penDockOpen) return;
+            if (e.target && (e.target.closest('#penDock') || e.target.closest('#penFab'))) {
+                return;
+            }
+            e.preventDefault();
+        }
+
+        function preventWheelScroll(e) {
+            if (!penDockOpen) return;
+            e.preventDefault();
+        }
+
+        document.addEventListener('touchmove', preventTouchScroll, { passive: false });
+        document.addEventListener('wheel', preventWheelScroll, { passive: false });
+
+        // Atalho seguro no teclado (apenas ESC para destravar a tela sem conflitar com letras)
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && penDockOpen) {
+                closePenDock();
+                showToast('🔓 Tela destravada para leitura e rolagem!');
+            }
+        });
+
+        function syncSvgSize() {
+            if (!lessonBook || !drawLayer) return;
+            const w = lessonBook.clientWidth;
+            const h = lessonBook.scrollHeight;
+            drawLayer.setAttribute('width', w);
+            drawLayer.setAttribute('height', h);
+            drawLayer.style.height = h + 'px';
+        }
+
+        function buildSmoothPath(points) {
+            if (!points || points.length === 0) return '';
+            if (points.length === 1) {
+                const [x, y] = points[0];
+                return `M ${x} ${y} L ${x + 0.1} ${y + 0.1}`;
+            }
+            let d = `M ${points[0][0].toFixed(1)} ${points[0][1].toFixed(1)}`;
+            for (let i = 1; i < points.length - 1; i++) {
+                const midX = ((points[i][0] + points[i + 1][0]) / 2).toFixed(1);
+                const midY = ((points[i][1] + points[i + 1][1]) / 2).toFixed(1);
+                d += ` Q ${points[i][0].toFixed(1)} ${points[i][1].toFixed(1)}, ${midX} ${midY}`;
+            }
+            const last = points[points.length - 1];
+            d += ` L ${last[0].toFixed(1)} ${last[1].toFixed(1)}`;
+            return d;
+        }
+
+        function createSvgElementForStroke(s) {
+            if (s.tool === 'pen' || s.tool === 'highlighter') {
+                const path = document.createElementNS(svgNS, 'path');
+                path.setAttribute('d', buildSmoothPath(s.points));
+                path.setAttribute('fill', 'none');
+                path.setAttribute('stroke', s.color);
+                path.setAttribute('stroke-linecap', 'round');
+                path.setAttribute('stroke-linejoin', 'round');
+                if (s.tool === 'highlighter') {
+                    path.setAttribute('stroke-width', s.width * 4.5);
+                    path.setAttribute('stroke-opacity', '0.36');
+                    path.classList.add('stroke-highlighter');
+                } else {
+                    path.setAttribute('stroke-width', s.width);
+                    path.setAttribute('stroke-opacity', '0.94');
+                }
+                return path;
+            }
+
+            if (s.tool === 'rect') {
+                const rect = document.createElementNS(svgNS, 'rect');
+                const x = Math.min(s.x1, s.x2);
+                const y = Math.min(s.y1, s.y2);
+                const w = Math.abs(s.x2 - s.x1);
+                const h = Math.abs(s.y2 - s.y1);
+                rect.setAttribute('x', x.toFixed(1));
+                rect.setAttribute('y', y.toFixed(1));
+                rect.setAttribute('width', w.toFixed(1));
+                rect.setAttribute('height', h.toFixed(1));
+                rect.setAttribute('rx', '4');
+                rect.setAttribute('fill', 'none');
+                rect.setAttribute('stroke', s.color);
+                rect.setAttribute('stroke-width', Math.max(2, s.width * 0.78));
+                rect.setAttribute('stroke-opacity', '0.94');
+                return rect;
+            }
+
+            if (s.tool === 'ellipse') {
+                const el = document.createElementNS(svgNS, 'ellipse');
+                const cx = (s.x1 + s.x2) / 2;
+                const cy = (s.y1 + s.y2) / 2;
+                const rx = Math.abs(s.x2 - s.x1) / 2;
+                const ry = Math.abs(s.y2 - s.y1) / 2;
+                el.setAttribute('cx', cx.toFixed(1));
+                el.setAttribute('cy', cy.toFixed(1));
+                el.setAttribute('rx', rx.toFixed(1));
+                el.setAttribute('ry', ry.toFixed(1));
+                el.setAttribute('fill', 'none');
+                el.setAttribute('stroke', s.color);
+                el.setAttribute('stroke-width', Math.max(2, s.width * 0.78));
+                el.setAttribute('stroke-opacity', '0.94');
+                return el;
+            }
+
+            if (s.tool === 'arrow') {
+                const g = document.createElementNS(svgNS, 'g');
+                const strokeW = Math.max(2, s.width * 0.65);
+
+                const line = document.createElementNS(svgNS, 'line');
+                line.setAttribute('x1', s.x1.toFixed(1));
+                line.setAttribute('y1', s.y1.toFixed(1));
+                line.setAttribute('x2', s.x2.toFixed(1));
+                line.setAttribute('y2', s.y2.toFixed(1));
+                line.setAttribute('stroke', s.color);
+                line.setAttribute('stroke-width', strokeW);
+                line.setAttribute('stroke-linecap', 'round');
+                g.appendChild(line);
+
+                const angle = Math.atan2(s.y2 - s.y1, s.x2 - s.x1);
+                const headLen = 10 + s.width * 1.3;
+                const spread = Math.PI / 6.5;
+
+                const hx1 = s.x2 - headLen * Math.cos(angle - spread);
+                const hy1 = s.y2 - headLen * Math.sin(angle - spread);
+                const hx2 = s.x2 - headLen * Math.cos(angle + spread);
+                const hy2 = s.y2 - headLen * Math.sin(angle + spread);
+
+                const head = document.createElementNS(svgNS, 'path');
+                head.setAttribute('d', `M ${hx1.toFixed(1)} ${hy1.toFixed(1)} L ${s.x2.toFixed(1)} ${s.y2.toFixed(1)} L ${hx2.toFixed(1)} ${hy2.toFixed(1)}`);
+                head.setAttribute('fill', 'none');
+                head.setAttribute('stroke', s.color);
+                head.setAttribute('stroke-width', strokeW);
+                head.setAttribute('stroke-linecap', 'round');
+                head.setAttribute('stroke-linejoin', 'round');
+                g.appendChild(head);
+                return g;
+            }
+
+            if (s.tool === 'stamp-question' || s.tool === 'stamp-x' || s.tool === 'stamp-check') {
+                const g = document.createElementNS(svgNS, 'g');
+                const cx = s.x;
+                const cy = s.y;
+                const sz = s.size || 24;
+                const sw = Math.max(2.6, s.width * 0.85);
+
+                if (s.tool === 'stamp-check') {
+                    const p = document.createElementNS(svgNS, 'path');
+                    p.setAttribute('d', `M ${(cx - 0.55 * sz).toFixed(1)} ${(cy + 0.04 * sz).toFixed(1)} L ${(cx - 0.14 * sz).toFixed(1)} ${(cy + 0.45 * sz).toFixed(1)} L ${(cx + 0.58 * sz).toFixed(1)} ${(cy - 0.45 * sz).toFixed(1)}`);
+                    p.setAttribute('fill', 'none');
+                    p.setAttribute('stroke', s.color);
+                    p.setAttribute('stroke-width', sw);
+                    p.setAttribute('stroke-linecap', 'round');
+                    p.setAttribute('stroke-linejoin', 'round');
+                    g.appendChild(p);
+                } else if (s.tool === 'stamp-x') {
+                    const p = document.createElementNS(svgNS, 'path');
+                    p.setAttribute('d', `M ${(cx - 0.44 * sz).toFixed(1)} ${(cy - 0.44 * sz).toFixed(1)} L ${(cx + 0.44 * sz).toFixed(1)} ${(cy + 0.44 * sz).toFixed(1)} M ${(cx + 0.44 * sz).toFixed(1)} ${(cy - 0.44 * sz).toFixed(1)} L ${(cx - 0.44 * sz).toFixed(1)} ${(cy + 0.44 * sz).toFixed(1)}`);
+                    p.setAttribute('fill', 'none');
+                    p.setAttribute('stroke', s.color);
+                    p.setAttribute('stroke-width', sw);
+                    p.setAttribute('stroke-linecap', 'round');
+                    g.appendChild(p);
+                } else if (s.tool === 'stamp-question') {
+                    const curve = document.createElementNS(svgNS, 'path');
+                    curve.setAttribute('d', `M ${(cx - 0.28 * sz).toFixed(1)} ${(cy - 0.24 * sz).toFixed(1)} C ${(cx - 0.28 * sz).toFixed(1)} ${(cy - 0.62 * sz).toFixed(1)}, ${(cx + 0.34 * sz).toFixed(1)} ${(cy - 0.62 * sz).toFixed(1)}, ${(cx + 0.34 * sz).toFixed(1)} ${(cy - 0.24 * sz).toFixed(1)} C ${(cx + 0.34 * sz).toFixed(1)} ${(cy - 0.02 * sz).toFixed(1)}, ${cx.toFixed(1)} ${(cy + 0.02 * sz).toFixed(1)}, ${cx.toFixed(1)} ${(cy + 0.2 * sz).toFixed(1)}`);
+                    curve.setAttribute('fill', 'none');
+                    curve.setAttribute('stroke', s.color);
+                    curve.setAttribute('stroke-width', sw);
+                    curve.setAttribute('stroke-linecap', 'round');
+                    g.appendChild(curve);
+
+                    const dot = document.createElementNS(svgNS, 'circle');
+                    dot.setAttribute('cx', cx.toFixed(1));
+                    dot.setAttribute('cy', (cy + 0.46 * sz).toFixed(1));
+                    dot.setAttribute('r', Math.max(2, sw * 0.62).toFixed(1));
+                    dot.setAttribute('fill', s.color);
+                    g.appendChild(dot);
+                }
+                return g;
+            }
+            return null;
+        }
+
+        function renderAllStrokes() {
+            drawLayer.innerHTML = '';
+            strokes.forEach(s => {
+                const el = createSvgElementForStroke(s);
+                if (el) drawLayer.appendChild(el);
+            });
+            updateNotesSummary();
+        }
+
+        function saveStrokes() {
+            try {
+                const compact = strokes.map(s => {
+                    if (s.tool === 'pen' || s.tool === 'highlighter') {
+                        return {
+                            id: s.id, tool: s.tool, color: s.color, width: s.width,
+                            points: s.points.map(p => [Math.round(p[0] * 10) / 10, Math.round(p[1] * 10) / 10])
+                        };
+                    }
+                    if (s.tool === 'rect' || s.tool === 'ellipse' || s.tool === 'arrow') {
+                        return {
+                            id: s.id, tool: s.tool, color: s.color, width: s.width,
+                            x1: Math.round(s.x1 * 10) / 10, y1: Math.round(s.y1 * 10) / 10,
+                            x2: Math.round(s.x2 * 10) / 10, y2: Math.round(s.y2 * 10) / 10
+                        };
+                    }
+                    return {
+                        id: s.id, tool: s.tool, color: s.color, width: s.width,
+                        x: Math.round(s.x * 10) / 10, y: Math.round(s.y * 10) / 10, size: s.size
+                    };
+                });
+                window.localStorage.setItem(STORAGE_PREFIX + DRAWINGS_KEY, JSON.stringify(compact));
+            } catch (e) {
+                console.warn('Não foi possível salvar os desenhos no localStorage:', e);
+            }
+            updateNotesSummary();
+        }
+
+        function loadStrokes() {
+            try {
+                const raw = window.localStorage.getItem(STORAGE_PREFIX + DRAWINGS_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (Array.isArray(parsed)) {
+                        strokes = parsed;
+                        renderAllStrokes();
+                    }
+                }
+            } catch (e) {
+                strokes = [];
+            }
+        }
+
+        function getRelativePoint(e) {
+            const rect = lessonBook.getBoundingClientRect();
+            return [e.clientX - rect.left, e.clientY - rect.top];
+        }
+
+        function pointToSegmentDist(px, py, x1, y1, x2, y2) {
+            const dx = x2 - x1;
+            const dy = y2 - y1;
+            const lenSq = dx * dx + dy * dy;
+            if (lenSq === 0) return Math.hypot(px - x1, py - y1);
+            let t = ((px - x1) * dx + (py - y1) * dy) / lenSq;
+            t = Math.max(0, Math.min(1, t));
+            return Math.hypot(px - (x1 + t * dx), py - (y1 + t * dy));
+        }
+
+        function isPointHittingStroke(x, y, s) {
+            const tol = 18;
+            if (s.tool === 'pen' || s.tool === 'highlighter') {
+                const r = s.tool === 'highlighter' ? Math.max(tol, s.width * 2.5) : tol;
+                for (let i = 0; i < s.points.length; i++) {
+                    if (Math.hypot(s.points[i][0] - x, s.points[i][1] - y) <= r) return true;
+                }
+                return false;
+            }
+            if (s.tool === 'rect') {
+                const minX = Math.min(s.x1, s.x2), maxX = Math.max(s.x1, s.x2);
+                const minY = Math.min(s.y1, s.y2), maxY = Math.max(s.y1, s.y2);
+                return (
+                    pointToSegmentDist(x, y, minX, minY, maxX, minY) <= tol ||
+                    pointToSegmentDist(x, y, maxX, minY, maxX, maxY) <= tol ||
+                    pointToSegmentDist(x, y, maxX, maxY, minX, maxY) <= tol ||
+                    pointToSegmentDist(x, y, minX, maxY, minX, minY) <= tol
+                );
+            }
+            if (s.tool === 'ellipse') {
+                const cx = (s.x1 + s.x2) / 2, cy = (s.y1 + s.y2) / 2;
+                const rx = Math.max(4, Math.abs(s.x2 - s.x1) / 2);
+                const ry = Math.max(4, Math.abs(s.y2 - s.y1) / 2);
+                for (let a = 0; a < 36; a++) {
+                    const rad = (a / 36) * Math.PI * 2;
+                    const ex = cx + rx * Math.cos(rad);
+                    const ey = cy + ry * Math.sin(rad);
+                    if (Math.hypot(ex - x, ey - y) <= tol) return true;
+                }
+                return false;
+            }
+            if (s.tool === 'arrow') {
+                return pointToSegmentDist(x, y, s.x1, s.y1, s.x2, s.y2) <= tol;
+            }
+            if (s.tool.startsWith('stamp-')) {
+                const hitR = Math.max(22, (s.size || 24) * 0.85);
+                return Math.hypot(s.x - x, s.y - y) <= hitR;
+            }
+            return false;
+        }
+
+        function eraseAtPoint(x, y) {
+            const beforeLen = strokes.length;
+            strokes = strokes.filter(s => !isPointHittingStroke(x, y, s));
+            if (strokes.length !== beforeLen) {
+                renderAllStrokes();
+                saveStrokes();
+            }
+        }
+
+        drawLayer.addEventListener('pointerdown', (e) => {
+            if (!penDockOpen) return;
+            if (strokesHidden) toggleDrawingsVisibility();
+            e.preventDefault();
+            try { drawLayer.setPointerCapture(e.pointerId); } catch (err) {}
+            const [x, y] = getRelativePoint(e);
+
+            if (currentTool === 'eraser') {
+                isErasing = true;
+                eraseAtPoint(x, y);
+                return;
+            }
+
+            if (currentTool.startsWith('stamp-')) {
+                const stampSize = currentPenSize <= 2.5 ? 18 : (currentPenSize <= 4 ? 26 : 36);
+                const stamp = {
+                    id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+                    tool: currentTool,
+                    color: currentColor,
+                    width: currentPenSize,
+                    x, y,
+                    size: stampSize
+                };
+                strokes.push(stamp);
+                const el = createSvgElementForStroke(stamp);
+                if (el) drawLayer.appendChild(el);
+                saveStrokes();
+                return;
+            }
+
+            isDrawing = true;
+            const newId = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+
+            if (currentTool === 'pen' || currentTool === 'highlighter') {
+                activeStroke = {
+                    id: newId,
+                    tool: currentTool,
+                    color: currentColor,
+                    width: currentPenSize,
+                    points: [[x, y]]
+                };
+            } else {
+                activeStroke = {
+                    id: newId,
+                    tool: currentTool,
+                    color: currentColor,
+                    width: currentPenSize,
+                    x1: x, y1: y,
+                    x2: x, y2: y
+                };
+            }
+
+            activeEl = createSvgElementForStroke(activeStroke);
+            if (activeEl) drawLayer.appendChild(activeEl);
+        });
+
+        drawLayer.addEventListener('pointermove', (e) => {
+            if (!penDockOpen) return;
+            const [x, y] = getRelativePoint(e);
+
+            if (isErasing && currentTool === 'eraser') {
+                e.preventDefault();
+                eraseAtPoint(x, y);
+                return;
+            }
+
+            if (!isDrawing || !activeStroke || !activeEl) return;
+            e.preventDefault();
+
+            if (activeStroke.tool === 'pen' || activeStroke.tool === 'highlighter') {
+                const pts = activeStroke.points;
+                const prev = pts[pts.length - 1];
+                if ((x - prev[0]) ** 2 + (y - prev[1]) ** 2 >= 9) {
+                    pts.push([x, y]);
+                    activeEl.setAttribute('d', buildSmoothPath(pts));
+                }
+            } else {
+                activeStroke.x2 = x;
+                activeStroke.y2 = y;
+                const updatedEl = createSvgElementForStroke(activeStroke);
+                if (updatedEl) {
+                    drawLayer.replaceChild(updatedEl, activeEl);
+                    activeEl = updatedEl;
+                }
+            }
+        });
+
+        function finishPointerAction() {
+            if (isErasing) {
+                isErasing = false;
+                return;
+            }
+            if (!isDrawing || !activeStroke) return;
+            isDrawing = false;
+
+            if (activeStroke.tool === 'rect' || activeStroke.tool === 'ellipse' || activeStroke.tool === 'arrow') {
+                const dist = Math.hypot(activeStroke.x2 - activeStroke.x1, activeStroke.y2 - activeStroke.y1);
+                if (dist < 6) {
+                    if (activeEl && activeEl.parentNode) activeEl.parentNode.removeChild(activeEl);
+                    activeStroke = null;
+                    activeEl = null;
+                    return;
+                }
+            }
+
+            strokes.push(activeStroke);
+            activeStroke = null;
+            activeEl = null;
+            saveStrokes();
+        }
+
+        drawLayer.addEventListener('pointerup', finishPointerAction);
+        drawLayer.addEventListener('pointercancel', finishPointerAction);
+
+        function togglePenMode() {
+            if (penDockOpen) {
+                closePenDock();
+            } else {
+                openPenDock('pen');
+            }
+        }
+
+        function openPenDock(initialTool) {
+            syncSvgSize();
+            penDockOpen = true;
+            document.documentElement.classList.add('drawing-locked');
+            document.body.classList.add('drawing-locked');
+            document.getElementById('penDock').classList.add('open');
+
+            const fab = document.getElementById('penFab');
+            fab.classList.add('is-locked-mode');
+            fab.innerHTML = '🔓 Destravar Tela';
+
+            setDrawTool(initialTool || 'pen');
+            if (initialTool === 'highlighter') {
+                const yellowSwatch = document.querySelector('.color-swatch[data-color="#facc15"]');
+                if (yellowSwatch) setDrawColor('#facc15', yellowSwatch);
+            }
+        }
+
+        function closePenDock() {
+            penDockOpen = false;
+            isDrawing = false;
+            isErasing = false;
+            document.documentElement.classList.remove('drawing-locked');
+            document.body.classList.remove('drawing-locked');
+            drawLayer.classList.remove('active-pen', 'active-stamp', 'active-eraser');
+            document.getElementById('penDock').classList.remove('open');
+
+            const fab = document.getElementById('penFab');
+            fab.classList.remove('is-locked-mode');
+            fab.innerHTML = '✏️ Caneta / Formas';
+
+            hideClearDrawConfirm();
+        }
+
+        function setDrawTool(tool) {
+            currentTool = tool;
+            const allToolIds = ['pen', 'highlighter', 'rect', 'ellipse', 'arrow', 'stamp-question', 'stamp-x', 'stamp-check', 'eraser'];
+            allToolIds.forEach(id => {
+                const b = document.getElementById('tool-' + id);
+                if (b) b.className = 'dock-btn';
+            });
+
+            drawLayer.classList.remove('active-pen', 'active-stamp', 'active-eraser');
+            const banner = document.getElementById('penModeBanner');
+            const activeBtn = document.getElementById('tool-' + tool);
+
+            if (tool === 'pen') {
+                if (activeBtn) activeBtn.classList.add('active');
+                drawLayer.classList.add('active-pen');
+                banner.textContent = '🔒 Tela TRAVADA (Caneta) — Escreva ou sublinhe livremente sem a tela rolar! Toque em "🔓 Destravar Tela" para rolar.';
+            } else if (tool === 'highlighter') {
+                if (activeBtn) activeBtn.classList.add('active-hl');
+                drawLayer.classList.add('active-pen');
+                banner.textContent = '🔒 Tela TRAVADA (Marca-texto) — Arraste sobre palavras ou regras para destacar sem cobrir o texto.';
+            } else if (tool === 'rect' || tool === 'ellipse' || tool === 'arrow') {
+                if (activeBtn) activeBtn.classList.add('active-shape');
+                drawLayer.classList.add('active-pen');
+                const labelMap = {
+                    rect: 'Retângulo — Toque e arraste para enquadrar uma regra ou frase.',
+                    ellipse: 'Círculo / Oval — Toque e arraste para circular qualquer palavra.',
+                    arrow: 'Seta Fina — Arraste do ponto de origem até a palavra que você quer apontar!'
+                };
+                banner.textContent = '🔒 Tela TRAVADA (' + labelMap[tool] + ')';
+            } else if (tool.startsWith('stamp-')) {
+                if (activeBtn) activeBtn.classList.add('active-stamp');
+                drawLayer.classList.add('active-stamp');
+                const stampNames = {
+                    'stamp-question': 'Interrogação (?)',
+                    'stamp-x': 'Símbolo X (✖️)',
+                    'stamp-check': 'Checkmark Correto (✔️)'
+                };
+                banner.textContent = '🔒 Tela TRAVADA (Carimbo ' + stampNames[tool] + ') — Basta dar 1 toque onde quiser carimbar (mude Fina/Média/Grossa para alterar o tamanho).';
+            } else {
+                if (activeBtn) activeBtn.classList.add('active-er');
+                drawLayer.classList.add('active-eraser');
+                banner.textContent = '🔒 Tela TRAVADA (Borracha) — Toque ou arraste sobre qualquer traço, forma ou carimbo para apagar.';
+            }
+        }
+
+        function setDrawColor(hex, btnEl) {
+            currentColor = hex;
+            document.querySelectorAll('.color-swatch').forEach(s => s.classList.remove('selected'));
+            if (btnEl) btnEl.classList.add('selected');
+            if (currentTool === 'eraser') setDrawTool('pen');
+        }
+
+        function setPenSize(size, btnEl) {
+            currentPenSize = size;
+            document.querySelectorAll('.size-pill').forEach(p => p.classList.remove('selected'));
+            if (btnEl) btnEl.classList.add('selected');
+        }
+
+        function undoLastStroke() {
+            if (strokes.length === 0) {
+                showToast('Não há nenhuma marcação para desfazer.');
+                return;
+            }
+            strokes.pop();
+            renderAllStrokes();
+            saveStrokes();
+        }
+
+        function toggleDrawingsVisibility() {
+            strokesHidden = !strokesHidden;
+            drawLayer.classList.toggle('hidden-strokes', strokesHidden);
+            const btn = document.getElementById('toggleVisBtn');
+            btn.textContent = strokesHidden ? '👁️ Mostrar' : '👁️ Ocultar';
+        }
+
+        function showClearDrawConfirm() {
+            document.getElementById('clearDrawConfirm').classList.add('show');
+        }
+        function hideClearDrawConfirm() {
+            document.getElementById('clearDrawConfirm').classList.remove('show');
+        }
+        function confirmClearDrawings() {
+            strokes = [];
+            renderAllStrokes();
+            saveStrokes();
+            hideClearDrawConfirm();
+            showToast('🧹 Todas as marcações, formas e carimbos da Aula 41 foram apagados.');
+        }
+
+        // =========================================================================
+        // 4. SISTEMA DE OBSERVAÇÕES E RESPOSTAS AUTO-SALVAS (LOCALSTORAGE + COOKIES)
+        // =========================================================================
+        const saveTimers = {};
+
+        function saveValue(key, val) {
+            const fullKey = STORAGE_PREFIX + key;
+            try {
+                window.localStorage.setItem(fullKey, val);
+            } catch (e) {
+                try {
+                    const encoded = encodeURIComponent(val.slice(0, 1500));
+                    document.cookie = `${fullKey}=${encoded}; max-age=31536000; path=/; SameSite=Lax`;
+                } catch (err) {
+                    console.warn('Armazenamento indisponível:', err);
+                }
+            }
+        }
+
+        function loadValue(key) {
+            const fullKey = STORAGE_PREFIX + key;
+            try {
+                const stored = window.localStorage.getItem(fullKey);
+                if (stored !== null) return stored;
+            } catch (e) {}
+            try {
+                const match = document.cookie.match(new RegExp('(?:^|; )' + fullKey.replace(/[.$?*|{}()[\]\\/+^]/g, '\\$&') + '=([^;]*)'));
+                return match ? decodeURIComponent(match[1]) : '';
+            } catch (e) {
+                return '';
+            }
+        }
+
+        function deleteValue(key) {
+            const fullKey = STORAGE_PREFIX + key;
+            try { window.localStorage.removeItem(fullKey); } catch (e) {}
+            try { document.cookie = `${fullKey}=; max-age=0; path=/; SameSite=Lax`; } catch (e) {}
+        }
+
+        function syncNoteMirror(textarea) {
+            const id = textarea.id;
+            const mirror = document.getElementById('mirror_' + id);
+            const wrapper = document.querySelector(`[data-obs-wrapper="${id}"]`);
+            const text = textarea.value.trim();
+
+            if (mirror) mirror.textContent = textarea.value;
+            if (wrapper) {
+                if (text.length > 0) {
+                    wrapper.classList.add('has-note');
+                    wrapper.classList.remove('empty-note');
+                } else {
+                    wrapper.classList.remove('has-note');
+                    wrapper.classList.add('empty-note');
+                }
+            }
+        }
+
+        function updateNotesSummary() {
+            const textareas = document.querySelectorAll('.obs-textarea');
+            let filled = 0;
+            textareas.forEach(ta => {
+                if (ta.value.trim().length > 0) filled++;
+            });
+            const el = document.getElementById('notesSummary');
+            if (el) {
+                el.textContent = `Salvo automaticamente (${filled}/${textareas.length} observações · ${strokes.length} marcações)`;
+            }
+        }
+
+        function initPersistentFields() {
+            document.querySelectorAll('.obs-textarea').forEach(ta => {
+                const saved = loadValue(ta.id);
+                if (saved) ta.value = saved;
+                syncNoteMirror(ta);
+
+                ta.addEventListener('input', () => {
+                    saveValue(ta.id, ta.value);
+                    syncNoteMirror(ta);
+                    updateNotesSummary();
+                    syncSvgSize();
+
+                    const badge = document.getElementById('badge_' + ta.id);
+                    if (badge) {
+                        badge.classList.add('visible');
+                        clearTimeout(saveTimers[ta.id]);
+                        saveTimers[ta.id] = setTimeout(() => {
+                            badge.classList.remove('visible');
+                        }, 1800);
+                    }
+                });
+            });
+
+            // Salva automaticamente as respostas das 100 frases em um único objeto JSON
+            let savedDrills = {};
+            try {
+                const raw = window.localStorage.getItem(STORAGE_PREFIX + 'drills_v1');
+                if (raw) savedDrills = JSON.parse(raw) || {};
+            } catch (e) { savedDrills = {}; }
+
+            document.querySelectorAll('.drill-input').forEach(inp => {
+                if (savedDrills[inp.id]) inp.value = savedDrills[inp.id];
+                inp.addEventListener('input', () => {
+                    savedDrills[inp.id] = inp.value;
+                    try {
+                        window.localStorage.setItem(STORAGE_PREFIX + 'drills_v1', JSON.stringify(savedDrills));
+                    } catch (e) {}
+                    updateDrillScore();
+                });
+                inp.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter') {
+                        e.preventDefault();
+                        checkSingleDrill(Number(inp.getAttribute('data-drill')));
+                    }
+                });
+            });
+
+            loadStrokes();
+            updateNotesSummary();
+            updateDrillScore();
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('statusToast');
+            toast.textContent = msg;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 3500);
+        }
+
+        function printWithNotes() {
+            closePenDock();
+            document.querySelectorAll('.obs-textarea').forEach(syncNoteMirror);
+            syncSvgSize();
+            window.print();
+        }
+
+        function exportNotesTxt() {
+            const lines = [];
+            lines.push('=====================================================');
+            lines.push('MÉTODO IPA - MINHAS ANOTAÇÕES DA AULA 41');
+            lines.push('Tema: Prática Intensiva de Tempos Futuros');
+            lines.push('=====================================================\n');
+
+            let hasAny = false;
+            document.querySelectorAll('.obs-textarea').forEach(ta => {
+                const val = ta.value.trim();
+                if (val) {
+                    hasAny = true;
+                    const secName = ta.getAttribute('data-section-name') || ta.id;
+                    lines.push(`--- ${secName} ---`);
+                    lines.push(val + '\n');
+                }
+            });
+
+            if (!hasAny) {
+                showToast('Você ainda não escreveu nenhuma observação para exportar.');
+                return;
+            }
+
+            const blob = new Blob([lines.join('\n')], { type: 'text/plain;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'minhas_observacoes_aula41.txt';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast('✅ Arquivo "minhas_observacoes_aula41.txt" baixado com sucesso!');
+        }
+
+        function showClearConfirm() {
+            document.getElementById('clearConfirmBox').classList.add('show');
+        }
+        function hideClearConfirm() {
+            document.getElementById('clearConfirmBox').classList.remove('show');
+        }
+
+        function confirmClearAll() {
+            document.querySelectorAll('.obs-textarea').forEach(ta => {
+                ta.value = '';
+                deleteValue(ta.id);
+                syncNoteMirror(ta);
+            });
+            document.querySelectorAll('.drill-input').forEach(inp => {
+                inp.value = '';
+                inp.classList.remove('correct-inp', 'wrong-inp');
+            });
+            document.querySelectorAll('.drill-item').forEach(el => {
+                el.classList.remove('is-correct', 'is-wrong');
+            });
+            document.querySelectorAll('.drill-feedback').forEach(el => {
+                el.classList.remove('show');
+                el.innerHTML = '';
+            });
+            Object.keys(checkedDrills).forEach(k => delete checkedDrills[k]);
+            try { window.localStorage.removeItem(STORAGE_PREFIX + 'drills_v1'); } catch (e) {}
+
+            allDrillAudiosUnlocked = false;
+            drills.forEach((_, idx) => {
+                const btn = document.getElementById(`daudio_${idx}`);
+                if (btn) {
+                    btn.disabled = true;
+                    btn.classList.add('locked');
+                    btn.textContent = '🔒 Áudio';
+                }
+            });
+
+            strokes = [];
+            renderAllStrokes();
+            saveStrokes();
+            updateNotesSummary();
+            updateDrillScore();
+            hideClearConfirm();
+            showToast('🗑️ Todas as observações, respostas das 100 frases e marcações da Aula 41 foram limpas.');
+        }
+
+        // =========================================================================
+        // 5. QUIZ INTERATIVO
+        // =========================================================================
+        function checkQuiz(button, isCorrect, qId, explanation) {
+            const parent = button.parentElement;
+            const buttons = parent.querySelectorAll('.quiz-btn');
+            buttons.forEach(btn => btn.disabled = true);
+
+            const feedback = document.getElementById('feedback-' + qId);
+            feedback.style.display = 'block';
+
+            if (isCorrect) {
+                button.classList.add('correct');
+                feedback.innerHTML = '✅ ' + explanation;
+                feedback.style.background = '#dcfce7';
+                feedback.style.color = '#14532d';
+            } else {
+                button.classList.add('incorrect');
+                buttons.forEach(btn => {
+                    if (btn.getAttribute('onclick').includes('true')) {
+                        btn.classList.add('correct');
+                    }
+                });
+                feedback.innerHTML = '❌ ' + explanation;
+                feedback.style.background = '#fee2e2';
+                feedback.style.color = '#7f1d1d';
+            }
+            syncSvgSize();
+        }
+
+        // =========================================================================
+        // 6. SINTETIZADOR DE VOZ NATIVO (WEB SPEECH API)
+        // =========================================================================
+        let voices = [];
+        let isStoryPlaying = false;
+
+        function loadVoices() {
+            if ('speechSynthesis' in window) {
+                voices = window.speechSynthesis.getVoices();
+            }
+        }
+        loadVoices();
+        if ('speechSynthesis' in window && window.speechSynthesis.onvoiceschanged !== undefined) {
             window.speechSynthesis.onvoiceschanged = loadVoices;
         }
 
-        function playAudio(text) {
-            if ('speechSynthesis' in window) {
-                window.speechSynthesis.cancel();
+        function getBestVoice() {
+            if (voices.length === 0) loadVoices();
+            return voices.find(v => /^en(-|_)/i.test(v.lang) && /Google|Premium|Samantha|Microsoft|Natural/i.test(v.name))
+                || voices.find(v => v.lang === 'en-US')
+                || voices.find(v => v.lang.startsWith('en'));
+        }
 
-                const utterance = new SpeechSynthesisUtterance(text);
-                utterance.lang = 'en-US'; // Define idioma base
-                utterance.rate = 0.85; // Velocidade um pouco mais lenta para aprendizado
-
-                if (voices.length === 0) voices = window.speechSynthesis.getVoices();
-
-                // Estratégia de seleção de voz para evitar "sotaque do sistema"
-                // 1. Tenta voz específica "Google US English" (Android) ou "Samantha" (iOS) ou "Premium"
-                // 2. Tenta qualquer voz 'en-US' que não seja localService (geralmente melhores)
-                // 3. Tenta qualquer voz 'en-US'
-                // 4. Tenta qualquer voz que comece com 'en'
-                
-                let targetVoice = voices.find(voice => 
-                    (voice.name.includes('Google') && voice.lang === 'en-US') || 
-                    (voice.name.includes('Premium') && voice.lang === 'en-US') || 
-                    (voice.name.includes('Samantha') && voice.lang === 'en-US')
-                );
-
-                if (!targetVoice) {
-                    targetVoice = voices.find(voice => voice.lang === 'en-US' && !voice.localService);
-                }
-
-                if (!targetVoice) {
-                    targetVoice = voices.find(voice => voice.lang === 'en-US');
-                }
-
-                if (!targetVoice) {
-                    targetVoice = voices.find(voice => voice.lang.startsWith('en'));
-                }
-
-                if (targetVoice) {
-                    utterance.voice = targetVoice;
-                    // Força o idioma da voz encontrada para garantir
-                    utterance.lang = targetVoice.lang; 
-                }
-
-                window.speechSynthesis.speak(utterance);
-            } else {
-                alert("Desculpe, seu navegador não suporta a reprodução de áudio.");
+        function resetStoryButton() {
+            isStoryPlaying = false;
+            const btn = document.getElementById('storyAudioBtn');
+            if (btn) {
+                btn.textContent = '🔊 Ouvir Texto Completo';
+                btn.classList.remove('stop');
             }
+        }
+
+        function playAudio(text) {
+            if (!('speechSynthesis' in window)) {
+                showToast('⚠️ Seu navegador não oferece leitura de áudio nativa. Use Chrome, Safari ou Edge.');
+                return;
+            }
+            window.speechSynthesis.cancel();
+            resetStoryButton();
+
+            const u = new SpeechSynthesisUtterance(text);
+            u.rate = 0.86;
+            u.pitch = 1;
+            const target = getBestVoice();
+            if (target) {
+                u.voice = target;
+                u.lang = target.lang;
+            } else {
+                u.lang = 'en-US';
+            }
+            window.speechSynthesis.speak(u);
+        }
+
+        function playDrillAudio(idx) {
+            if (drills[idx]) {
+                playAudio(drills[idx].full);
+            }
+        }
+
+        function toggleStoryAudio() {
+            if (!('speechSynthesis' in window)) {
+                showToast('⚠️ Seu navegador não oferece leitura de áudio nativa. Use Chrome, Safari ou Edge.');
+                return;
+            }
+            if (isStoryPlaying) {
+                window.speechSynthesis.cancel();
+                resetStoryButton();
+                return;
+            }
+
+            window.speechSynthesis.cancel();
+            isStoryPlaying = true;
+            const btn = document.getElementById('storyAudioBtn');
+            btn.textContent = '⏹ Parar Leitura do Texto';
+            btn.classList.add('stop');
+
+            const u = new SpeechSynthesisUtterance(fullStoryText);
+            u.rate = 0.85;
+            u.pitch = 1;
+            const target = getBestVoice();
+            if (target) {
+                u.voice = target;
+                u.lang = target.lang;
+            } else {
+                u.lang = 'en-US';
+            }
+            u.onend = resetStoryButton;
+            u.onerror = resetStoryButton;
+            window.speechSynthesis.speak(u);
+        }
+
+        // INICIALIZAÇÃO E MONITORAMENTO DE TAMANHO DO LIVRO PARA A CAMADA SVG
+        renderDrills();
+        initPersistentFields();
+        syncSvgSize();
+
+        window.addEventListener('resize', syncSvgSize);
+        if ('ResizeObserver' in window) {
+            const ro = new ResizeObserver(() => syncSvgSize());
+            ro.observe(lessonBook);
         }
     </script>
 </body>
